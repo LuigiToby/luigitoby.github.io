@@ -13,6 +13,7 @@ The website is built around a simple philosophy:
 ├── index.html
 ├── style.css
 ├── assets/
+├── bookshelf/
 └── cv/
 ```
 
@@ -27,6 +28,15 @@ The website contains:
 * External links
 
 The site is fully static and hosted on GitHub Pages.
+
+### Reading Challenge
+
+Reading Challenge pages are generated from the Obsidian vault by running
+`bash bookshelf/reading-challenge/update-reading-challenge.sh`. The script
+reads book notes from `zettelkasten` and daily reading habits from
+`msp/daily`, then writes one JSON data file per year. Pass `--vault PATH` to
+override the default vault path or `--start-year YEAR` to change the first
+year. The Bookshelf lists each year as its own entry.
 
 ### CV System
 
