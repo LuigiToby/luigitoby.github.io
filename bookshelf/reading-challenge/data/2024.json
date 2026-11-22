@@ -1,13 +1,33 @@
 {
   "year": 2024,
-  "goalPages": 10800,
   "books": [
+    {
+      "title": "Feed",
+      "author": "M T Anderson",
+      "final": "2024-12-27",
+      "rating": "0.75",
+      "pages": 299
+    },
+    {
+      "title": "Manual de vida",
+      "author": "Epicteto",
+      "final": "2024-12-27",
+      "rating": "0.6",
+      "pages": 100
+    },
     {
       "title": "Million Dollar Weekend",
       "author": "Noah Kagan",
       "final": "2024-12-24",
       "rating": "0.5",
       "pages": 240
+    },
+    {
+      "title": "Meditations for mortals",
+      "author": "Oliver Burkerman",
+      "final": "2024-12-20",
+      "rating": "0.9",
+      "pages": 208
     },
     {
       "title": "Days at the Morisaki Bookshop",
@@ -45,6 +65,13 @@
       "pages": 160
     },
     {
+      "title": "Ultralearning",
+      "author": "[\"[[Scott H. Young]]\",\"[[James Clear]]\"]",
+      "final": "2024-10-27",
+      "rating": "0.9",
+      "pages": 304
+    },
+    {
       "title": "Predictably Irrational",
       "author": "Dan Ariely",
       "final": "2024-10-17",
@@ -80,6 +107,13 @@
       "pages": 130
     },
     {
+      "title": "Project Hail Mary",
+      "author": "Andy Weir",
+      "final": "2024-07-28",
+      "rating": "1",
+      "pages": 544
+    },
+    {
       "title": "Leonardo Da Vinci (Biography)",
       "author": "Walter Isaacson",
       "final": "2024-07-24",
@@ -92,6 +126,13 @@
       "final": "2024-06-23",
       "rating": "0.6",
       "pages": 304
+    },
+    {
+      "title": "Structures Or Why Things Don't Fall Down",
+      "author": "J. E. Gordon",
+      "final": "2024-05-24",
+      "rating": "1",
+      "pages": 424
     },
     {
       "title": "How to Win at College",
@@ -108,6 +149,41 @@
       "pages": 224
     },
     {
+      "title": "Slow Productivity",
+      "author": "Cal Newport",
+      "final": "2024-04-01",
+      "rating": "0.6",
+      "pages": 210
+    },
+    {
+      "title": "Why I am not goin to buy a computer",
+      "author": "Wendell Berry",
+      "final": "2024-03-09",
+      "rating": "0.8",
+      "pages": 50
+    },
+    {
+      "title": "Conocimientos Aeronauticos para el Piloto Militar. Vol I",
+      "author": "[\"[[Luis Fernando Escobar Nieto]]\",\"[[Andrea Falla Rubiano]]\",\"[[Jhon Jairo Báez Gómez]]\",\"[[Diego Esteban Ortegón Vega]]\",\"[[Jhonier Albeiro Rodriguez Jiménez]]\",\"[[Christian Fernando Penagos Medina]]\",\"[[Jason Andrés Quisoboni Solarte]]\"]",
+      "final": "2024-03-06",
+      "rating": "0.7",
+      "pages": 143
+    },
+    {
+      "title": "El libro de la nada",
+      "author": "John D. Barrow",
+      "final": "2024-02-27",
+      "rating": "0.9",
+      "pages": 430
+    },
+    {
+      "title": "Todos los nombres",
+      "author": "José Saramago",
+      "final": "2024-02-04",
+      "rating": "0.6",
+      "pages": 297
+    },
+    {
       "title": "El olvido que seremos",
       "author": "Héctor Abad Faciolince",
       "final": "2024-01-09",
@@ -115,9 +191,9 @@
       "pages": 288
     }
   ],
-  "totalPages": 4309,
-  "bookCount": 16,
-  "avgPages": 269,
+  "totalPages": 7318,
+  "bookCount": 27,
+  "avgPages": 271,
   "readDays": [
     "2024-04-24",
     "2024-04-26",
@@ -300,5 +376,6 @@
     "2024-12-29",
     "2024-12-30",
     "2024-12-31"
-  ]
+  ],
+  "completed": true
 }

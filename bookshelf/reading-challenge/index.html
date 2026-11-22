@@ -97,11 +97,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok) throw new Error("No data for this year");
       const data = await response.json();
       const totalDays = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
-      const elapsed = Math.max(1, Math.min(totalDays, Math.ceil((Date.now() - Date.UTC(year, 0, 1)) / 86400000)));
-      const remaining = Math.max(0, data.goalPages - data.totalPages);
-      const daysLeft = Math.max(1, totalDays - elapsed);
-      const stats = document.createElement("p");
-      stats.textContent = `${data.totalPages.toLocaleString()} / ${data.goalPages.toLocaleString()} pages · ${data.bookCount} books · ${data.avgPages} pages/book · ${remaining.toLocaleString()} remaining · ${Math.ceil(remaining / daysLeft)} pages/day`;
+      const stats = document.createElement("div");
+      stats.style.cssText = "display:flex;flex-wrap:wrap;gap:1.5rem;margin:1.25rem 0";
+      const metric = (value, label) => {
+        const item = document.createElement("div");
+        const number = document.createElement("strong");
+        number.textContent = value;
+        number.style.cssText = "display:block;font-size:1.5rem";
+        const caption = document.createElement("span"); caption.textContent = label;
+        item.append(number, caption); stats.appendChild(item);
+      };
+      metric(data.bookCount.toLocaleString(), "Books finished");
+      metric(data.totalPages.toLocaleString(), "Pages");
+      metric(data.avgPages.toLocaleString(), "Average pages per book");
+      metric(data.readDays.length.toLocaleString(), "Reading days");
       const heatmap = document.createElement("div");
       heatmap.style.cssText = "display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:4px;overflow-x:auto;margin:1.5rem 0";
       const days = new Set(data.readDays);
@@ -112,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const date = new Date(Date.UTC(year, 0, d)).toISOString().slice(0, 10);
         const cell = document.createElement("span");
         cell.title = date;
-        cell.style.cssText = `width:12px;height:12px;background:${days.has(date) ? "#39d353" : "#161b22"}`;
+        cell.style.cssText = `width:12px;height:12px;box-sizing:border-box;background:${days.has(date) ? "#111" : "#fff"};border:1px solid #111`;
         heatmap.appendChild(cell);
       }
       const table = document.createElement("table");
@@ -120,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const body = document.createElement("tbody");
       for (const book of data.books) {
         const row = document.createElement("tr");
-        for (const value of [book.title, book.author, book.final, book.rating, book.pages]) {
+        for (const value of [book.title, book.author, book.final, book.rating || "—", book.pages ?? "—"]) {
           const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell);
         }
         body.appendChild(row);

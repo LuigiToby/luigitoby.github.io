@@ -1,9 +1,45 @@
 {
   "year": 2022,
-  "goalPages": 10800,
-  "books": [],
-  "totalPages": 0,
-  "bookCount": 0,
-  "avgPages": 0,
-  "readDays": []
+  "books": [
+    {
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "final": "2022-01-01",
+      "rating": "1",
+      "pages": 320
+    },
+    {
+      "title": "Can't Hurt Me",
+      "author": "David Goggins",
+      "final": "2022-01-01",
+      "rating": "0.6",
+      "pages": 364
+    },
+    {
+      "title": "Deep Work",
+      "author": "Cal Newport",
+      "final": "2022-01-01",
+      "rating": "0.9",
+      "pages": 300
+    },
+    {
+      "title": "Fifty shades of Grey",
+      "author": "E. L. James",
+      "final": "2022-01-01",
+      "rating": "0.4",
+      "pages": 576
+    },
+    {
+      "title": "The Subtle Art of Not Giving a Fuck",
+      "author": "Mark Manson",
+      "final": "2022-01-01",
+      "rating": "0.6",
+      "pages": 212
+    }
+  ],
+  "totalPages": 1772,
+  "bookCount": 5,
+  "avgPages": 354,
+  "readDays": [],
+  "completed": true
 }

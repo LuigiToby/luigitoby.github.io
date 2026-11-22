@@ -24,6 +24,18 @@ def frontmatter(text: str) -> dict[str, str]:
     return result
 
 
+def is_reading_book(text: str, meta: dict[str, str]) -> bool:
+    """Accept Obsidian inline tags, YAML tags, and legacy `Tags:` lines."""
+    tags = " ".join((meta.get("tags", ""), text))
+    tags = re.sub(r"(?m)^Tags:\s*", "", tags, flags=re.I)
+    normalized = {tag.lower().lstrip("#") for tag in re.findall(r"#[\w/-]+", tags)}
+    if not normalized.intersection({"book", "book/read"}):
+        yaml_tags = meta.get("tags", "").lower().replace("[", " ").replace("]", " ").replace(",", " ")
+        normalized.update(x.strip(" #'\"") for x in yaml_tags.split())
+    excluded = {"book/paper", "book/textbook", "book/manga", "paper", "textbook", "manga"}
+    return "book" in normalized and not normalized.intersection(excluded)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -37,14 +49,14 @@ def main() -> None:
     books_by_year: dict[int, list[dict]] = {}
     for path in books_dir.glob("*.md"):
         text = path.read_text(encoding="utf-8-sig")
-        if not re.search(r"(?m)^#book\s*$", text, re.I):
-            continue
         meta = frontmatter(text)
+        if not is_reading_book(text, meta):
+            continue
         if meta.get("status", "").lower() != "read" or not meta.get("final"):
             continue
         try:
             year = date.fromisoformat(meta["final"]).year
-            pages = int(meta.get("paginas", ""))
+            pages = int(meta["paginas"]) if meta.get("paginas", "").isdigit() else None
         except (ValueError, TypeError):
             continue
         if year < args.start_year:
@@ -71,13 +83,13 @@ def main() -> None:
     through = date.today().year
     for year in range(args.start_year, through + 1):
         books = sorted(books_by_year.get(year, []), key=lambda b: b["final"], reverse=True)
-        total = sum(b["pages"] for b in books)
-        goal = 10800
+        total = sum(b["pages"] or 0 for b in books)
         data = {
-            "year": year, "goalPages": goal, "books": books,
+            "year": year, "books": books,
             "totalPages": total, "bookCount": len(books),
             "avgPages": round(total / len(books)) if books else 0,
             "readDays": sorted(d for d in read_days if d.startswith(f"{year}-")),
+            "completed": year < through,
         }
         output_file = OUTPUT / f"{year}.json"
         if output_file.is_symlink():

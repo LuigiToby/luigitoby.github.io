@@ -1,6 +1,5 @@
 {
   "year": 2025,
-  "goalPages": 10800,
   "books": [
     {
       "title": "Geometry For Ocelots",
@@ -122,11 +121,25 @@
       "pages": 518
     },
     {
+      "title": "The Burnout Society",
+      "author": "BYUNG CHUL HAN",
+      "final": "2025-07-14",
+      "rating": "0.5",
+      "pages": 62
+    },
+    {
       "title": "The traveling cat chronicles",
       "author": "Hiro Arikawa",
       "final": "2025-07-14",
       "rating": "0.7",
       "pages": 106
+    },
+    {
+      "title": "The Art of Taking Action Lessons from Japanese Psychology",
+      "author": "Gregg Krench",
+      "final": "2025-07-09",
+      "rating": "1",
+      "pages": 124
     },
     {
       "title": "Why we sleep",
@@ -141,10 +154,45 @@
       "final": "2025-07-04",
       "rating": "",
       "pages": 250
+    },
+    {
+      "title": "The Daily Stoic",
+      "author": "Ryan Holiday",
+      "final": "2025-06-30",
+      "rating": "0.7",
+      "pages": 416
+    },
+    {
+      "title": "El Alcaraván",
+      "author": "Germán Castro Caycedo",
+      "final": "2025-04-17",
+      "rating": "1",
+      "pages": 306
+    },
+    {
+      "title": "Feel-Good Productivity",
+      "author": "Ali Abdaal",
+      "final": "2025-01-23",
+      "rating": "0.3",
+      "pages": 304
+    },
+    {
+      "title": "Immune",
+      "author": "Philipp Dettmer",
+      "final": "2025-01-17",
+      "rating": "0.9",
+      "pages": 368
+    },
+    {
+      "title": "Neuromancer",
+      "author": "William Gibson",
+      "final": "2025-01-01",
+      "rating": "0.4",
+      "pages": 250
     }
   ],
-  "totalPages": 5246,
-  "bookCount": 20,
+  "totalPages": 7076,
+  "bookCount": 27,
   "avgPages": 262,
   "readDays": [
     "2025-01-01",
@@ -353,5 +401,6 @@
     "2025-12-27",
     "2025-12-29",
     "2025-12-31"
-  ]
+  ],
+  "completed": true
 }

@@ -1,10 +1,108 @@
 {
   "year": 2023,
-  "goalPages": 10800,
-  "books": [],
-  "totalPages": 0,
-  "bookCount": 0,
-  "avgPages": 0,
+  "books": [
+    {
+      "title": "House and Philosophie Everybody Lies",
+      "author": "Henry Jacoby",
+      "final": "2023-12-31",
+      "rating": "0.5",
+      "pages": 272
+    },
+    {
+      "title": "The Six The Untold Story of America's First Women Astronauts",
+      "author": "Loren Grush",
+      "final": "2023-12-28",
+      "rating": "0.9",
+      "pages": 351
+    },
+    {
+      "title": "StandOut2.0",
+      "author": "Marcus Buckingham",
+      "final": "2023-12-19",
+      "rating": "0.5",
+      "pages": 211
+    },
+    {
+      "title": "Moonwalking with Einstein by Joshua Foer",
+      "author": "Joshua Foer",
+      "final": "2023-12-05",
+      "rating": "0.85",
+      "pages": 300
+    },
+    {
+      "title": "Frankenstein by Mary Shelley",
+      "author": "Mary Shelley",
+      "final": "2023-11-13",
+      "rating": "0.7",
+      "pages": 250
+    },
+    {
+      "title": "How to Become a Straight-A Student",
+      "author": "Cal Newport",
+      "final": "2023-11-04",
+      "rating": "0.75",
+      "pages": null
+    },
+    {
+      "title": "Meditaciones by Marco Aurelio",
+      "author": "Marco Aurelio",
+      "final": "2023-11-02",
+      "rating": "0.85",
+      "pages": null
+    },
+    {
+      "title": "Digital Minimalism",
+      "author": "Cal Newport",
+      "final": "2023-10-28",
+      "rating": "0.73",
+      "pages": 304
+    },
+    {
+      "title": "Alive",
+      "author": "Piers Paul Read",
+      "final": "2023-09-20",
+      "rating": "0.65",
+      "pages": null
+    },
+    {
+      "title": "El Hombre que Calculaba",
+      "author": "Malba Tahan",
+      "final": "2023-08-01",
+      "rating": "0.7",
+      "pages": null
+    },
+    {
+      "title": "Eight days a week",
+      "author": "Rafael Santos",
+      "final": "2023-07-10",
+      "rating": "0.75",
+      "pages": null
+    },
+    {
+      "title": "Crónicas Marcianas",
+      "author": "Ray Bradbury",
+      "final": "2023-01-01",
+      "rating": "0.8",
+      "pages": null
+    },
+    {
+      "title": "Retrato del artista adolescente",
+      "author": "James Joyce",
+      "final": "2023-01-01",
+      "rating": "0.5",
+      "pages": null
+    },
+    {
+      "title": "Tripas",
+      "author": "Chuck Palahniuk",
+      "final": "2023-01-01",
+      "rating": "0",
+      "pages": null
+    }
+  ],
+  "totalPages": 1688,
+  "bookCount": 14,
+  "avgPages": 121,
   "readDays": [
     "2023-01-07",
     "2023-01-10",
@@ -26,5 +124,6 @@
     "2023-03-05",
     "2023-03-07",
     "2023-03-10"
-  ]
+  ],
+  "completed": true
 }
