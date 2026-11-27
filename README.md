@@ -34,6 +34,6 @@ The script builds every profile and language found in `cv/profiles/` and `cv/loc
 
 GitHub Pages serves the static files from the repository. No framework or site build step is required.
 
-## License
+## Copyright
 
-MIT. See [LICENSE](LICENSE).
+All rights reserved. No license is granted to use, reproduce, modify, or distribute the contents of this repository. Contact the copyright holder to request permission and agree on terms, including any compensation.
