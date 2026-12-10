@@ -56,7 +56,8 @@
   \endgroup
 }
 \newcommand{\cvprojectlink}[2]{\href{\SiteURL/projects/#1/}{#2}}
-\newcommand{\cvacademicprojectlink}[2]{{\hypersetup{urlcolor=projectamber}\cvprojectlink{#1}{#2}}}
+\newcommand{\cvacademiclink}[2]{{\hypersetup{urlcolor=projectamber}\href{#1}{#2}}}
+\newcommand{\cvacademicprojectlink}[2]{\cvacademiclink{\SiteURL/projects/#1/}{#2}}
 \newcommand{\cvskilllink}[2]{{\hypersetup{urlcolor=terminalgreen}\href{\SiteURL/#1}{#2}}}
 \newcommand{\cvenglishcert}[1]{\cvskilllink{assets/certs/CO00126502534-01-08-2026-ETRF.pdf}{#1}}
 

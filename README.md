@@ -20,7 +20,7 @@ Keep a published `slug` stable so links from the CV continue to work. `\cvprojec
 
 Use an object with `en` and `es` keys for translated text in the catalog. Shared fields such as clip paths can remain strings. The English URLs keep their current paths and the Spanish versions use `/es/` beneath the corresponding index or entry.
 
-After executing and saving `projects/exo-sim/exo-sim.ipynb`, run `python projects/exo-sim/build-notebook.py` with `nbconvert` installed to refresh the browser version and the notebook and data download.
+Use `website` and `cover` for a standalone project with its own Pages site. The catalog links directly to that site, and previously published portfolio entry paths redirect to it. The exo-sim site and notebook are maintained in the [exo-sim repository](https://github.com/LuigiToby/exo-sim).
 
 ## Update the reading challenge
 

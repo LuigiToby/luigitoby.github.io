@@ -104,13 +104,15 @@ def render_index(catalog, lang):
     cards = []
     rows = []
     for project in catalog:
-        path = project_path(project["slug"], lang if "sections" in project else "en")
+        website = project.get("website")
+        path = escape(website) if website else project_path(project["slug"], lang if "sections" in project else "en")
         metadata = " · ".join(value for value in (project.get("category"), project["year"]) if value)
-        if project.get("media"):
-            poster = escape(project["media"][0]["poster"])
-            feature = " portfolio-card-wide" if project["media"][0].get("panels") else ""
+        cover = project.get("cover")
+        if cover or project.get("media"):
+            poster = escape(cover if cover else project_path(project['slug']) + project["media"][0]["poster"])
+            feature = " portfolio-card-wide" if cover or project["media"][0].get("panels") else ""
             cards.append(f"""      <a class="portfolio-card{feature}" href="{path}">
-        <img class="portfolio-card-image" src="{project_path(project['slug'])}{poster}" alt="" />
+        <img class="portfolio-card-image" src="{poster}" alt="" />
         <div class="portfolio-card-copy">
           <p class="section-label">{escape(metadata)}</p>
           <h2>{escape(project['title'])}</h2>
@@ -239,6 +241,24 @@ def render_entry(project, lang):
     return page(title, project["summary"], lang, base, path, content, slug=project['slug'], has_video=bool(media))
 
 
+def render_redirect(title, website, lang):
+    target = escape(website)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{escape(title)}</title>
+  <link rel="canonical" href="{target}" />
+  <meta http-equiv="refresh" content="0; url={target}" />
+</head>
+<body>
+  <p><a href="{target}">{escape(title)}</a></p>
+</body>
+</html>
+"""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check that the HTML matches the catalog")
@@ -256,8 +276,11 @@ def main():
         locale = Path("es") if lang == "es" else Path()
         outputs[PROJECTS / locale / "index.html"] = render_index(translated, lang)
         for project in translated:
-            if "sections" in project:
-                outputs[PROJECTS / project["slug"] / locale / "index.html"] = render_entry(project, lang)
+            path = PROJECTS / project["slug"] / locale / "index.html"
+            if project.get("website"):
+                outputs[path] = render_redirect(project["title"], project["website"], lang)
+            elif "sections" in project:
+                outputs[path] = render_entry(project, lang)
 
     for path, content in outputs.items():
         current = path.read_text(encoding="utf-8") if path.is_file() else None
