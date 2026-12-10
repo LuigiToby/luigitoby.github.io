@@ -8,6 +8,7 @@
   <title>main</title>
   <link rel="stylesheet" href="style.css" />
   <script src="theme.js" defer></script>
+  <script src="language.js" defer></script>
 </head>
 <body>
 
@@ -18,7 +19,7 @@
     <div class="header-inner">
       <a href="/" class="header-name">main</a>
       <nav class="header-nav">
-        <a href="projects/" class="nav-link">projects</a>
+        <a href="projects/" class="nav-link" id="nav-projects" data-projects-link>projects</a>
         <a href="bookshelf/" class="nav-link">bookshelf</a>
       </nav>
       <div class="header-controls">
@@ -110,20 +111,10 @@
         <section class="panel-block">
           <span class="section-label" id="explore-label">Explore</span>
           <div class="section-links">
-            <a class="section-link" href="projects/">
+            <a class="section-link" href="projects/" data-projects-link>
               <span class="section-link-title" id="explore-projects">Projects</span>
               <span class="section-link-desc" id="explore-projects-desc">Things I build</span>
             </a>
-            <!-- projects:begin -->
-            <a class="section-link" href="projects/grafos-mecanicos/" lang="es">
-              <span class="section-link-title">Grafos Mecánicos</span>
-              <span class="section-link-desc">MATE 1018</span>
-            </a>
-            <a class="section-link" href="projects/matematicas-aplicadas/" lang="es">
-              <span class="section-link-title">Cuadernos de Matemáticas Aplicadas</span>
-              <span class="section-link-desc">IMEC 4001</span>
-            </a>
-            <!-- projects:end -->
             <a class="section-link" href="bookshelf/">
               <span class="section-link-title" id="explore-bookshelf">Bookshelf</span>
               <span class="section-link-desc" id="explore-bookshelf-desc">Things I enjoy</span>
@@ -235,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cvOpenAcademic:      'Abrir CV Académico',
       cvOpenCorporate:     'Abrir CV Corporativo',
       exploreLabel:        'Explorar',
-      exploreProjects:     'Projects',
+      exploreProjects:     'Proyectos',
       exploreProjectsDesc: 'Cosas que construyo',
       exploreBookshelf:   'Bookshelf',
       explorePlayDesc:     'Cosas que me gustan',
@@ -251,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cvOpenAcademic:      'Ouvrir le CV Académique',
       cvOpenCorporate:     'Ouvrir le CV Entreprise',
       exploreLabel:        'Explorer',
-      exploreProjects:     'Projects',
+      exploreProjects:     'Projets',
       exploreProjectsDesc: 'Ce que je construis.',
       exploreBookshelf:   'Bookshelf',
       explorePlayDesc:     'Ce que j\'aime',
@@ -329,6 +320,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('cv-corporate').textContent         = t.cvOpenCorporate;
     document.getElementById('explore-label').textContent        = t.exploreLabel;
     document.getElementById('explore-projects').textContent     = t.exploreProjects;
+    document.getElementById('nav-projects').textContent         = t.exploreProjects;
+    document.querySelectorAll('[data-projects-link]').forEach(link => {
+      link.href = lang === 'es' ? 'projects/es/' : 'projects/';
+    });
     document.getElementById('explore-projects-desc').textContent = t.exploreProjectsDesc;
     document.getElementById('mode-toggle').setAttribute('aria-label', t.themeLabel);
     document.getElementById('explore-bookshelf').textContent   = t.exploreBookshelf;
@@ -347,21 +342,34 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!r.ok) throw new Error('not found');
         return r.text();
       })
-      .then(md  => { bioEl.innerHTML = marked.parse(md); })
-      .catch(()  => { bioEl.textContent = 'Could not load bio.'; });
+      .then(md => {
+        if (document.documentElement.lang === lang) bioEl.innerHTML = marked.parse(md);
+      })
+      .catch(() => {
+        if (document.documentElement.lang === lang) bioEl.textContent = 'Could not load bio.';
+      });
   }
 
   const LANGS   = ['en', 'es', 'fr'];
-  let   langIdx = 0;
+  let langIdx = LANGS.indexOf(siteLanguage.read());
   const langBtn = document.getElementById('lang-toggle');
 
   langBtn.addEventListener('click', () => {
     langIdx = (langIdx + 1) % LANGS.length;
+    siteLanguage.save(LANGS[langIdx]);
     langBtn.textContent = LANGS[langIdx].toUpperCase();
     setLang(LANGS[langIdx]);
   });
 
+  langBtn.textContent = LANGS[langIdx].toUpperCase();
   setLang(LANGS[langIdx]);
+
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted || LANGS[langIdx] === siteLanguage.read()) return;
+    langIdx = LANGS.indexOf(siteLanguage.read());
+    langBtn.textContent = LANGS[langIdx].toUpperCase();
+    setLang(LANGS[langIdx]);
+  });
 
 });
 </script>

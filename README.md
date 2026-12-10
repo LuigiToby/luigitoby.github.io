@@ -12,11 +12,15 @@ A static personal website for projects, reading, and CVs. It is hosted on GitHub
 
 ## Edit the project catalog
 
-Edit `projects/catalog.json` and run `python projects/build.py` from the repository root. The command updates the projects index, the generated project pages, and the project links on the home page. Commit the catalog and the generated HTML together. `python projects/build.py --check` verifies that the HTML is up to date.
+Edit `projects/catalog.json` and run `python projects/build.py` from the repository root. The command updates the projects index and the generated project pages. Commit the catalog and generated HTML together. `python projects/build.py --check` verifies that the HTML is up to date.
 
-The order in the catalog determines the order on the website. For a new project page, copy an entry that has `sections` and `resources`. Set `home` to `true` to add a link on the home page. An entry with only a `slug`, `title`, `summary`, and `year` links to an existing project page.
+For a new project page, copy an entry that has `sections` and `resources`. The first resource is the main link on the project page. Projects with `media` get a visual card in the index and use their first clip in the page header. Use MP4 clips and WebP posters with paths relative to the project folder. The order in the catalog determines the order within each group. An entry with only a `slug`, `title`, `summary`, and `year` links to an existing project page.
 
 Keep a published `slug` stable so links from the CV continue to work. `\cvprojectlink{slug}{Title}` in a CV section links to that portfolio page. A project can change where its technical materials live by updating its `resources` URLs.
+
+Use an object with `en` and `es` keys for translated text in the catalog. Shared fields such as clip paths can remain strings. The English URLs keep their current paths and the Spanish versions use `/es/` beneath the corresponding index or entry.
+
+After executing and saving `projects/exo-sim/exo-sim.ipynb`, run `python projects/exo-sim/build-notebook.py` with `nbconvert` installed to refresh the browser version and the notebook and data download.
 
 ## Update the reading challenge
 

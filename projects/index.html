@@ -4,68 +4,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Projects by Luis Alejandro Rodríguez Arenas." />
+  <meta name="description" content="Projects · Luis Alejandro Rodríguez Arenas" />
   <title>Projects</title>
   <link rel="canonical" href="https://luisarodrigueza.com/projects/" />
+  <link rel="alternate" hreflang="en" href="https://luisarodrigueza.com/projects/" />
+  <link rel="alternate" hreflang="es" href="https://luisarodrigueza.com/projects/es/" />
   <link rel="icon" href="../assets/profile.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../projects/portfolio.css" />
   <script src="../theme.js" defer></script>
+  <script src="../language.js" defer></script>
 </head>
-<body>
+<body class="portfolio-content">
 <div class="site">
   <header class="site-header">
     <div class="header-inner">
-      <a href="../" class="header-name" lang="en">main</a>
-      <nav class="header-nav" lang="en">
-        <a href="../projects/" class="nav-link active" aria-current="page">projects</a>
+      <a href="../" class="header-name">main</a>
+      <nav class="header-nav">
+        <a href="/projects/" class="nav-link active" aria-current="page">Projects</a>
         <a href="../bookshelf/" class="nav-link">bookshelf</a>
       </nav>
       <div class="header-controls">
         <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
+        <nav class="portfolio-language" aria-label="Language">
+          <a class="ctrl-btn" href="/projects/" lang="en" data-site-language="en" aria-current="true">EN</a>
+          <a class="ctrl-btn" href="/projects/es/" lang="es" data-site-language="es">ES</a>
+        </nav>
       </div>
     </div>
   </header>
   <main class="page-content project-content">
     <div class="index-header">
-      <h1 class="page-title">Projects</h1>
+      <h1 class="page-title portfolio-title">Projects</h1>
     </div>
-    <div class="item-list project-list">
-      <a class="item-entry" href="grafos-mecanicos/">
-        <div lang="es">
-          <div class="item-title">Grafos Mecánicos</div>
-          <div class="item-desc">Representación de mecanismos planares mediante grafos y aplicación al análisis cinemático y dinámico del EEZYbotARM.</div>
+    <div class="portfolio-cards">
+      <a class="portfolio-card portfolio-card-wide" href="/projects/exo-sim/">
+        <img class="portfolio-card-image" src="/projects/exo-sim/media/recording-and-model.webp" alt="" />
+        <div class="portfolio-card-copy">
+          <p class="section-label">Inverse dynamics · 2026</p>
+          <h2>exo-sim</h2>
+          <p class="page-desc">From a recorded lift to a five-link inverse-dynamics model. I used it to test how a passive spring changes the predicted hip moment.</p>
+          <span class="portfolio-card-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="item-meta">Featured project · 2026</span>
       </a>
-      <a class="item-entry" href="matematicas-aplicadas/">
-        <div lang="es">
-          <div class="item-title">Cuadernos de Matemáticas Aplicadas</div>
-          <div class="item-desc">Colección de soluciones en Python sobre vibraciones, ecuaciones de onda y sistemas dinámicos.</div>
+      <a class="portfolio-card" href="/projects/grafos-mecanicos/">
+        <img class="portfolio-card-image" src="/projects/grafos-mecanicos/media/cuatro-barras.webp" alt="" />
+        <div class="portfolio-card-copy">
+          <p class="section-label">Featured project · 2026</p>
+          <h2>Mechanical Graphs</h2>
+          <p class="page-desc">Using graph cycles to derive the motion constraints of planar mechanisms and analyze the EEZYbotARM.</p>
+          <span class="portfolio-card-arrow" aria-hidden="true">↗</span>
         </div>
-        <span class="item-meta">Academic collection · 2026</span>
       </a>
-      <a class="item-entry" href="cccd2026/">
+      <a class="portfolio-card" href="/projects/matematicas-aplicadas/">
+        <img class="portfolio-card-image" src="/projects/matematicas-aplicadas/media/vibracion-barra.webp" alt="" />
+        <div class="portfolio-card-copy">
+          <p class="section-label">Academic collection · 2026</p>
+          <h2>Applied Mathematics Notebooks</h2>
+          <p class="page-desc">Python notebooks that turn analytical solutions into plots for vibration, wave, and dynamical systems problems.</p>
+          <span class="portfolio-card-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>
+    <section class="portfolio-other">
+      <h2 class="section-label">More projects</h2>
+      <div class="item-list project-list">
+      <a class="item-entry" href="/projects/cccd2026/">
         <div>
-          <div class="item-title">Concurso Colombiano de Cohetería Deportiva 2026</div>
-          <div class="item-desc">SpaceTech Rocketry — desarrollo de dos vehículos para la competencia colombiana de cohetería.</div>
+          <div class="item-title">Colombian Sport Rocketry Competition 2026</div>
+          <div class="item-desc">SpaceTech Rocketry’s two vehicle programs for the Colombian competition.</div>
         </div>
         <span class="item-meta">2026</span>
       </a>
-      <a class="item-entry" href="L1cert/">
+      <a class="item-entry" href="/projects/L1cert/">
         <div>
-          <div class="item-title">Second Cut of Colombia L1 Certification</div>
-          <div class="item-desc">Built, launch and recovery of high power rockets for SpaceTech L1 certification campaign</div>
+          <div class="item-title">Colombia L1 Certification Campaign</div>
+          <div class="item-desc">Construction, flight, and recovery for the SpaceTech L1 certification campaign.</div>
         </div>
         <span class="item-meta">2026</span>
       </a>
-      <a class="item-entry" href="cccd2025/">
+      <a class="item-entry" href="/projects/cccd2025/">
         <div>
-          <div class="item-title">Concurso Colombiano de Cohetería Deportiva 2025</div>
+          <div class="item-title">Colombian Sport Rocketry Competition 2025</div>
           <div class="item-desc">Designed and launched a collegiate high-power glass fiber rocket. Led aerodynamic design and systems integration. Flight completed; recovery was unsuccessful due to an ejection charge failure.</div>
         </div>
         <span class="item-meta">2025</span>
       </a>
-    </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">

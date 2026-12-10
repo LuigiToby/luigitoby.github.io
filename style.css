@@ -2,11 +2,11 @@
    LUIS — PERSONAL WEBSITE
    Design System v2.0
    
-   Stack: IBM Plex Sans (body) + IBM Plex Mono (labels/codes)
+   Stack: Helvetica (body) + IBM Plex Mono (labels/codes)
    Palette: Monochromatic. No accent color. Whitespace is structure.
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap');
 
 /* ─── Design Tokens ───────────────────────────────────────── */
 :root {
@@ -22,7 +22,7 @@
   --link-hover:   #ffffff;
 
   /* Typography */
-  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: 'IBM Plex Mono', 'Menlo', 'Courier New', monospace;
 
   /* Type scale (rem, base 16px) */

@@ -1,89 +1,392 @@
 [
   {
-    "slug": "grafos-mecanicos",
-    "lang": "es",
-    "title": "Grafos Mecánicos",
-    "summary": "Representación de mecanismos planares mediante grafos y aplicación al análisis cinemático y dinámico del EEZYbotARM.",
+    "slug": "exo-sim",
+    "title": "exo-sim",
     "year": "2026",
-    "category": "Featured project",
-    "kind": "Proyecto destacado",
-    "course": "MATE 1018",
-    "subject": "Teoría de Grafos",
-    "home": true,
+    "course": "IMEC 3709",
+    "category": {
+      "en": "Inverse dynamics",
+      "es": "Dinámica inversa"
+    },
+    "kind": {
+      "en": "Dynamics case study",
+      "es": "Caso de dinámica"
+    },
+    "subject": {
+      "en": "Modeling a passive hip exoskeleton",
+      "es": "Modelo de un exoesqueleto pasivo de cadera"
+    },
+    "summary": {
+      "en": "From a recorded lift to a five-link inverse-dynamics model. I used it to test how a passive spring changes the predicted hip moment.",
+      "es": "De un levantamiento grabado a un modelo de dinámica inversa de cinco segmentos. Lo usé para evaluar cómo un resorte pasivo cambia el momento de cadera estimado."
+    },
+    "media": [
+      {
+        "video": "media/recording-and-model.mp4",
+        "poster": "media/recording-and-model.webp",
+        "title": {
+          "en": "One lift, two views",
+          "es": "El mismo levantamiento, dos vistas"
+        },
+        "caption": {
+          "en": "The side-view recording and the original force animation are shown over the same time window.",
+          "es": "La grabación lateral y la animación original de fuerzas muestran el mismo intervalo."
+        },
+        "panels": [
+          {
+            "en": "Recorded lift",
+            "es": "Levantamiento grabado"
+          },
+          {
+            "en": "Inverse-dynamics model",
+            "es": "Modelo de dinámica inversa"
+          }
+        ],
+        "width": 608,
+        "height": 500
+      },
+      {
+        "video": "media/spring-assistance.mp4",
+        "poster": "media/spring-assistance.webp",
+        "title": {
+          "en": "What the spring changes",
+          "es": "Qué cambia con el resorte"
+        },
+        "caption": {
+          "en": "The prescribed motion is identical in both cases. In this run, the peak absolute hip moment falls from 193 to 128 N·m with a 1,000 N/m spring and 100 mm of initial extension.",
+          "es": "El movimiento prescrito es el mismo en ambos casos. En esta simulación, el momento absoluto pico de cadera pasa de 193 a 128 N·m con un resorte de 1.000 N/m y 100 mm de elongación inicial."
+        },
+        "panels": [
+          {
+            "en": "Without assistance",
+            "es": "Sin asistencia"
+          },
+          {
+            "en": "With spring assistance",
+            "es": "Con asistencia del resorte"
+          }
+        ],
+        "width": 720,
+        "height": 450
+      },
+      {
+        "video": "media/stiffness-comparison.mp4",
+        "poster": "media/stiffness-comparison.webp",
+        "title": {
+          "en": "A stiffer spring can over-assist",
+          "es": "Un resorte más rígido puede asistir en exceso"
+        },
+        "caption": {
+            "en": "With zero initial extension, 3,000 N/m yields a peak residual of 49.1 N·m. At 6,000 N/m the residual reverses and reaches 225.6 N·m in magnitude.",
+          "es": "Sin elongación inicial, con 3.000 N/m el momento residual pico es 49,1 N·m. Con 6.000 N/m el residual cambia de signo y alcanza 225,6 N·m en valor absoluto."
+        },
+        "panels": [
+          {
+            "en": "3,000 N/m",
+            "es": "3.000 N/m"
+          },
+          {
+            "en": "6,000 N/m",
+            "es": "6.000 N/m"
+          }
+        ],
+        "width": 720,
+        "height": 450
+      }
+    ],
     "sections": [
       {
-        "heading": "El problema",
-        "text": "¿Cómo pasar del dibujo de un mecanismo articulado a un modelo que permita calcular su movimiento? Usé los ciclos de un grafo para construir las ecuaciones de cierre de un mecanismo plano."
+        "heading": {
+          "en": "Reconstruct the lift",
+          "es": "Reconstruir el levantamiento"
+        },
+        "text": {
+          "en": "The side-view pose estimate gives five segment angles. I unwrap the angles before smoothing and differentiating them so the 360° boundary does not create an artificial acceleration.",
+          "es": "La estimación de pose en vista lateral da cinco ángulos segmentales. Corrijo los saltos de 360° antes de suavizarlos y derivarlos para evitar aceleraciones artificiales."
+        }
       },
       {
-        "heading": "Mi aporte",
-        "text": "Implementé el método en Python y lo ilustré con un mecanismo de cuatro barras. En el EEZYbotARM, construí el grafo a partir del mecanismo físico y usé sus ciclos independientes para plantear los cierres vectoriales."
+        "heading": {
+          "en": "Solve the link balances",
+          "es": "Resolver los balances"
+        },
+        "text": {
+          "en": "The model prescribes the motion of five planar links and uses Newton–Euler balances to estimate reactions and moments at each time step. The 11 kg payload enters as an applied weight. A tension-only hip spring provides an assisting moment.",
+          "es": "El modelo prescribe el movimiento de cinco segmentos planos y usa balances de Newton–Euler para estimar reacciones y momentos en cada instante. La carga de 11 kg entra como peso aplicado y un resorte de tracción aporta un momento en la cadera."
+        }
       },
       {
-        "heading": "Resultado",
-        "text": "El cuaderno reproduce el análisis de posición, velocidad y aceleración del submecanismo planar y simula su movimiento bajo distintas entradas de torque. Las animaciones permiten seguir el movimiento del modelo y el informe documenta las ecuaciones y los supuestos."
+        "heading": {
+          "en": "What the sweep taught me",
+          "es": "Qué aprendí del barrido"
+        },
+        "text": {
+          "en": "At the same flexion, a stiffer spring provides more extension torque and can drive the residual moment past zero. I check the peak magnitude over the whole lift to screen spring settings before prototyping.",
+          "es": "Un resorte más rígido asiste más durante la flexión, pero puede llevar el momento residual al signo contrario. Por eso comparo el pico en valor absoluto durante todo el levantamiento. Estas estimaciones sirven para seleccionar parámetros antes de construir o ensayar un prototipo."
+        }
+      }
+    ],
+    "figure": {
+      "src": {
+        "en": "/projects/exo-sim/media/stiffness-en.webp",
+        "es": "/projects/exo-sim/media/stiffness-es.webp"
+      },
+      "alt": {
+        "en": "Plot of peak absolute moment by spring stiffness. The curve bottoms at 3,000 N/m and crosses above the baseline at 6,000 N/m.",
+        "es": "Gráfica del momento absoluto pico frente a la rigidez. Su mínimo ocurre en 3.000 N/m y el pico supera el caso sin asistencia en 6.000 N/m."
+      },
+      "caption": {
+        "en": "Same lift and a 15 cm moment arm, with zero initial extension across the stiffness sweep.",
+        "es": "Mismo levantamiento y brazo de 15 cm, con elongación inicial nula en todo el barrido de rigidez."
+      },
+      "width": 907,
+      "height": 459
+    },
+    "resources": [
+      {
+        "title": {
+          "en": "Read the Python notebook",
+          "es": "Leer el notebook (inglés)"
+        },
+        "url": "/projects/exo-sim/notebook.html"
+      },
+      {
+        "title": {
+          "en": "Download notebook + data",
+          "es": "Descargar notebook y datos"
+        },
+        "url": "/projects/exo-sim/exo-sim-notebook.zip"
+      }
+    ]
+  },
+  {
+    "slug": "grafos-mecanicos",
+    "title": {
+      "en": "Mechanical Graphs",
+      "es": "Grafos Mecánicos"
+    },
+    "summary": {
+      "en": "Using graph cycles to derive the motion constraints of planar mechanisms and analyze the EEZYbotARM.",
+      "es": "Representación de mecanismos planares mediante grafos y aplicación al análisis cinemático y dinámico del EEZYbotARM."
+    },
+    "year": "2026",
+    "category": {
+      "en": "Featured project",
+      "es": "Proyecto destacado"
+    },
+    "kind": {
+      "en": "Featured project",
+      "es": "Proyecto destacado"
+    },
+    "course": "MATE 1018",
+    "subject": {
+      "en": "Graph Theory",
+      "es": "Teoría de Grafos"
+    },
+    "media": [
+      {
+        "video": "media/cuatro-barras.mp4",
+        "poster": "media/cuatro-barras.webp",
+        "title": {
+          "en": "Four-bar linkage",
+          "es": "Mecanismo de cuatro barras"
+        },
+        "caption": {
+          "en": "Three moving links form a closed loop with the fixed ground link.",
+          "es": "Los eslabones móviles giran mientras la barra inferior permanece fija."
+        },
+        "width": 496,
+        "height": 346
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "The modeling decision",
+          "es": "La decisión de modelado"
+        },
+        "text": {
+          "en": "I represented the links and joints as a graph. An independent cycle tells me which vectors must close, giving me a systematic way to write the constraints for a planar mechanism.",
+          "es": "Representé los eslabones y las uniones como un grafo. Cada ciclo independiente indica qué vectores deben cerrar y permite escribir las restricciones de un mecanismo plano de forma sistemática."
+        }
+      },
+      {
+        "heading": {
+          "en": "From a linkage to the robot arm",
+          "es": "Del mecanismo al brazo robótico"
+        },
+        "text": {
+          "en": "I used a four-bar linkage to illustrate the method, then built a graph from the physical EEZYbotARM and implemented its vector-loop equations in Python.",
+          "es": "Usé un mecanismo de cuatro barras para ilustrar el método. Luego construí el grafo del EEZYbotARM a partir del mecanismo físico e implementé sus ecuaciones de cierre en Python."
+        }
+      },
+      {
+        "heading": {
+          "en": "What the model produces",
+          "es": "Qué produce el modelo"
+        },
+        "text": {
+          "en": "The notebook traces position, velocity, and acceleration and simulates the planar linkage under different applied torques. The report documents the assumptions behind those results.",
+          "es": "El cuaderno calcula posición, velocidad y aceleración y simula el mecanismo plano bajo distintos torques aplicados. El informe documenta los supuestos de esos resultados."
+        }
       }
     ],
     "figure": {
       "src": "https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png",
-      "alt": "Grafo del EEZYbotARM con tres ciclos distinguidos en morado, naranja y verde.",
-      "caption": "Ciclos usados para construir los cierres vectoriales del EEZYbotARM.",
+      "alt": {
+        "en": "Graph of the EEZYbotARM with three cycles marked in purple, orange, and green.",
+        "es": "Grafo del EEZYbotARM con tres ciclos distinguidos en morado, naranja y verde."
+      },
+      "caption": {
+        "en": "Independent cycles used to write the EEZYbotARM vector-loop equations.",
+        "es": "Ciclos usados para construir los cierres vectoriales del EEZYbotARM."
+      },
       "width": 875,
       "height": 555
     },
     "resources": [
       {
-        "title": "Ver materiales del proyecto",
-        "description": "Cuaderno, informe y presentación.",
-        "url": "https://luisarodrigueza.com/grafos-mecanicos/"
+        "title": {
+          "en": "Open animated notebook (Spanish)",
+          "es": "Abrir cuaderno animado"
+        },
+        "url": "https://luisarodrigueza.com/grafos-mecanicos/cuaderno.html"
+      },
+      {
+        "title": {
+          "en": "Project materials",
+          "es": "Ver materiales del proyecto"
+        },
+        "url": {
+          "en": "https://luisarodrigueza.com/grafos-mecanicos/?lang=en",
+          "es": "https://luisarodrigueza.com/grafos-mecanicos/?lang=es"
+        }
       }
     ]
   },
   {
     "slug": "matematicas-aplicadas",
-    "lang": "es",
-    "title": "Cuadernos de Matemáticas Aplicadas",
-    "summary": "Colección de soluciones en Python sobre vibraciones, ecuaciones de onda y sistemas dinámicos.",
+    "title": {
+      "en": "Applied Mathematics Notebooks",
+      "es": "Cuadernos de Matemáticas Aplicadas"
+    },
+    "summary": {
+      "en": "Python notebooks that turn analytical solutions into plots for vibration, wave, and dynamical systems problems.",
+      "es": "Colección de soluciones en Python sobre vibraciones, ecuaciones de onda y sistemas dinámicos."
+    },
     "year": "2026",
-    "category": "Academic collection",
-    "kind": "Colección académica",
+    "category": {
+      "en": "Academic collection",
+      "es": "Colección académica"
+    },
+    "kind": {
+      "en": "Academic collection",
+      "es": "Colección académica"
+    },
     "course": "IMEC 4001",
-    "subject": "Matemáticas Aplicadas",
-    "home": true,
-    "sections": [
+    "subject": {
+      "en": "Applied Mathematics",
+      "es": "Matemáticas Aplicadas"
+    },
+    "media": [
       {
-        "heading": "Qué reúne la colección",
-        "text": "La colección reúne soluciones de IMEC 4001 en las que combino deducciones analíticas, cálculos en Python y gráficas. Los cuadernos cubren, entre otros temas, las vibraciones de una barra con resorte, los modos de la ecuación de onda en dos dimensiones y el comportamiento de sistemas dinámicos."
+        "video": "media/vibracion-barra.mp4",
+        "poster": "media/vibracion-barra.webp",
+        "title": {
+          "en": "Vibration of a spring-supported bar",
+          "es": "Vibración de una barra con resorte"
+        },
+        "caption": {
+          "en": "The blue curve tracks displacement along the bar as time advances.",
+          "es": "La línea azul muestra el desplazamiento de la barra a medida que transcurre el tiempo."
+        },
+        "width": 700,
+        "height": 350
       },
       {
-        "heading": "Cómo recorrerla",
-        "text": "El índice lleva a versiones HTML que se pueden leer en el navegador. Los cuadernos muestran las ecuaciones y los pasos de cálculo junto con sus resultados."
+        "video": "media/modos-normales.mp4",
+        "poster": "media/modos-normales.webp",
+        "title": {
+          "en": "Two normal modes",
+          "es": "Dos modos de vibración"
+        },
+        "caption": {
+          "en": "The masses move in phase in the first mode and in opposite directions in the second.",
+          "es": "Las dos masas oscilan en fase en el primer modo y en sentidos opuestos en el segundo."
+        },
+        "width": 1200,
+        "height": 400
+      }
+    ],
+    "sections": [
+      {
+        "heading": {
+          "en": "Derive, compute, inspect",
+          "es": "Deducir, calcular y contrastar"
+        },
+        "text": {
+          "en": "I work from the governing equations to a Python calculation, then use plots and animations to see how the solution evolves. The notebooks cover vibrations, the two-dimensional wave equation, and dynamical systems.",
+          "es": "Parto de las ecuaciones del problema, implemento el cálculo en Python y uso gráficas y animaciones para ver cómo evoluciona la solución. Los cuadernos cubren vibraciones, la ecuación de onda en dos dimensiones y sistemas dinámicos."
+        }
+      },
+      {
+        "heading": {
+          "en": "What the animations reveal",
+          "es": "Qué muestran las animaciones"
+        },
+        "text": {
+          "en": "The bar animation resolves how displacement varies along a continuous system. The two-mass example makes the phase relationship of each normal mode visible.",
+          "es": "La animación de la barra muestra cómo cambia el desplazamiento a lo largo de un sistema continuo. El ejemplo de dos masas hace visible la relación de fase de cada modo normal."
+        }
       }
     ],
     "resources": [
       {
-        "title": "Explorar los cuadernos",
-        "description": "Índice de soluciones de IMEC 4001.",
-        "url": "https://luisarodrigueza.com/IMEC4001/"
+        "title": {
+          "en": "Browse notebooks (Spanish)",
+          "es": "Explorar los cuadernos"
+        },
+        "url": {
+          "en": "https://luisarodrigueza.com/IMEC4001/?lang=en",
+          "es": "https://luisarodrigueza.com/IMEC4001/?lang=es"
+        }
       }
     ]
   },
   {
     "slug": "cccd2026",
-    "title": "Concurso Colombiano de Cohetería Deportiva 2026",
-    "summary": "SpaceTech Rocketry — desarrollo de dos vehículos para la competencia colombiana de cohetería.",
+    "title": {
+      "en": "Colombian Sport Rocketry Competition 2026",
+      "es": "Concurso Colombiano de Cohetería Deportiva 2026"
+    },
+    "summary": {
+      "en": "SpaceTech Rocketry’s two vehicle programs for the Colombian competition.",
+      "es": "SpaceTech Rocketry — desarrollo de dos vehículos para la competencia colombiana de cohetería."
+    },
     "year": "2026"
   },
   {
     "slug": "L1cert",
-    "title": "Second Cut of Colombia L1 Certification",
-    "summary": "Built, launch and recovery of high power rockets for SpaceTech L1 certification campaign",
+    "title": {
+      "en": "Colombia L1 Certification Campaign",
+      "es": "Campaña de certificación L1 en Colombia"
+    },
+    "summary": {
+      "en": "Construction, flight, and recovery for the SpaceTech L1 certification campaign.",
+      "es": "Construcción, vuelo y recuperación para la campaña de certificación L1 de SpaceTech."
+    },
     "year": "2026"
   },
   {
     "slug": "cccd2025",
-    "title": "Concurso Colombiano de Cohetería Deportiva 2025",
-    "summary": "Designed and launched a collegiate high-power glass fiber rocket. Led aerodynamic design and systems integration. Flight completed; recovery was unsuccessful due to an ejection charge failure.",
+    "title": {
+      "en": "Colombian Sport Rocketry Competition 2025",
+      "es": "Concurso Colombiano de Cohetería Deportiva 2025"
+    },
+    "summary": {
+      "en": "Designed and launched a collegiate high-power glass fiber rocket. Led aerodynamic design and systems integration. Flight completed; recovery was unsuccessful due to an ejection charge failure.",
+      "es": "Diseño aerodinámico e integración de un cohete universitario de fibra de vidrio. Completó el vuelo, aunque una falla de expulsión impidió su recuperación."
+    },
     "year": "2025"
   }
 ]
