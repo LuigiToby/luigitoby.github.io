@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../projects/portfolio.css" />
   <script src="../../theme.js" defer></script>
   <script src="../../language.js" defer></script>
+  <script src="../../projects/preview.js" defer></script>
 </head>
 <body class="portfolio-content">
 <div class="site">
@@ -42,12 +43,24 @@
           <h1 class="portfolio-title">Mechanical Graphs</h1>
           <p class="portfolio-lead">Using graph cycles to derive the motion constraints of planar mechanisms and analyze the EEZYbotARM.</p>
           <div class="portfolio-actions">
-        <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/grafos-mecanicos/?lang=en">Open project site <span aria-hidden="true">↗</span></a>
-        <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/grafos-mecanicos">GitHub repository <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/grafos-mecanicos/?lang=en">Open project site <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/grafos-mecanicos">GitHub repository <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <figure class="portfolio-demo">
+          <video controls loop muted playsinline preload="none" poster="/grafos-mecanicos/web-assets/media/cuatro-barras.webp"
+                 width="496" height="346" aria-label="Four-bar linkage">
+            <source src="/grafos-mecanicos/web-assets/media/cuatro-barras.mp4" type="video/mp4" />
+            <a href="/grafos-mecanicos/web-assets/media/cuatro-barras.mp4">Open video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>Four-bar linkage</strong><span>Three moving links form a closed loop with the fixed ground link.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Play Four-bar linkage" hidden></button>
+          </figcaption>
+        </figure>
       </header>
-      <div class="project-entry-details article-body">
+      <div class="project-entry-details">
+        <div class="article-body">
         <section>
           <h2>The modeling decision</h2>
           <p>I represented the links and joints as a graph. An independent cycle tells me which vectors must close, giving me a systematic way to write the constraints for a planar mechanism.</p>
@@ -56,7 +69,17 @@
           <h2>From a linkage to the robot arm</h2>
           <p>I used a four-bar linkage to illustrate the method, then built a graph from the physical EEZYbotARM and implemented its vector-loop equations in Python.</p>
         </section>
+        <section>
+          <h2>What the model produces</h2>
+          <p>The notebook traces position, velocity, and acceleration and simulates the planar linkage under different applied torques. The report documents the assumptions behind those results.</p>
+        </section>
+        </div>
+        <figure class="portfolio-demo">
+          <img src="https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png" alt="Graph of the EEZYbotARM with three cycles marked in purple, orange, and green." width="875" height="555" loading="lazy" />
+          <figcaption>Independent cycles used to write the EEZYbotARM vector-loop equations.</figcaption>
+        </figure>
       </div>
+
     </article>
   </main>
   <footer class="site-footer">

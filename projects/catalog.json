@@ -15,21 +15,130 @@
       "en": "https://luisarodrigueza.com/exo-sim/",
       "es": "https://luisarodrigueza.com/exo-sim/es/"
     },
-    "cover": "/exo-sim/media/recording-and-model.webp",
     "repo": "https://github.com/LuigiToby/exo-sim",
     "course": "IMEC 3709",
     "sections": [
       {
         "heading": {
-          "en": "Comparing assistance on the same motion",
-          "es": "Comparar la asistencia con el mismo movimiento"
+          "en": "Reconstruct the lift",
+          "es": "Reconstruir el levantamiento"
         },
         "text": {
-          "en": "The model reconstructs five segment angles from a recorded lift and uses Newton–Euler balances to compare passive spring settings. The project site shows the synchronized comparisons and includes the executed Python notebook and its input data.",
-          "es": "El modelo reconstruye cinco ángulos segmentales a partir de un levantamiento grabado y usa balances de Newton–Euler para comparar configuraciones de un resorte pasivo. El sitio muestra las comparaciones sincronizadas e incluye el notebook de Python ejecutado y sus datos."
+          "en": "The side-view pose estimate gives five segment angles. I unwrap the angles before smoothing and differentiating them so the 360° boundary does not create an artificial acceleration.",
+          "es": "La estimación de pose en vista lateral da cinco ángulos segmentales. Corrijo los saltos de 360° antes de suavizarlos y derivarlos para evitar aceleraciones artificiales."
+        }
+      },
+      {
+        "heading": {
+          "en": "Solve the link balances",
+          "es": "Resolver los balances"
+        },
+        "text": {
+          "en": "The model prescribes the motion of five planar links and uses Newton–Euler balances to estimate reactions and moments at each time step. The 11 kg payload enters as an applied weight. A tension-only hip spring provides an assisting moment.",
+          "es": "El modelo prescribe el movimiento de cinco segmentos planos y usa balances de Newton–Euler para estimar reacciones y momentos en cada instante. La carga de 11 kg entra como peso aplicado y un resorte de tracción aporta un momento en la cadera."
+        }
+      },
+      {
+        "heading": {
+          "en": "What the sweep taught me",
+          "es": "Qué aprendí del barrido"
+        },
+        "text": {
+          "en": "At the same flexion, a stiffer spring provides more extension torque and can drive the residual moment past zero. I check the peak magnitude over the whole lift to screen spring settings before prototyping.",
+          "es": "Un resorte más rígido asiste más durante la flexión, pero puede llevar el momento residual al signo contrario. Por eso comparo el pico en valor absoluto durante todo el levantamiento. Estas estimaciones sirven para seleccionar parámetros antes de construir o ensayar un prototipo."
         }
       }
-    ]
+    ],
+    "media": [
+      {
+        "video": "/exo-sim/media/recording-and-model.mp4",
+        "poster": "/exo-sim/media/recording-and-model.webp",
+        "title": {
+          "en": "One lift, two views",
+          "es": "El mismo levantamiento, dos vistas"
+        },
+        "caption": {
+          "en": "The side-view recording and the original force animation are shown over the same time window.",
+          "es": "La grabación lateral y la animación original de fuerzas muestran el mismo intervalo."
+        },
+        "panels": [
+          {
+            "en": "Recorded lift",
+            "es": "Levantamiento grabado"
+          },
+          {
+            "en": "Inverse-dynamics model",
+            "es": "Modelo de dinámica inversa"
+          }
+        ],
+        "width": 608,
+        "height": 500
+      },
+      {
+        "video": "/exo-sim/media/spring-assistance.mp4",
+        "poster": "/exo-sim/media/spring-assistance.webp",
+        "title": {
+          "en": "What the spring changes",
+          "es": "Qué cambia con el resorte"
+        },
+        "caption": {
+          "en": "The prescribed motion is identical in both cases. In this run, the peak absolute hip moment falls from 193 to 128 N·m with a 1,000 N/m spring and 100 mm of initial extension.",
+          "es": "El movimiento prescrito es el mismo en ambos casos. En esta simulación, el momento absoluto pico de cadera pasa de 193 a 128 N·m con un resorte de 1.000 N/m y 100 mm de elongación inicial."
+        },
+        "panels": [
+          {
+            "en": "Without assistance",
+            "es": "Sin asistencia"
+          },
+          {
+            "en": "With spring assistance",
+            "es": "Con asistencia del resorte"
+          }
+        ],
+        "width": 720,
+        "height": 450
+      },
+      {
+        "video": "/exo-sim/media/stiffness-comparison.mp4",
+        "poster": "/exo-sim/media/stiffness-comparison.webp",
+        "title": {
+          "en": "A stiffer spring can over-assist",
+          "es": "Un resorte más rígido puede asistir en exceso"
+        },
+        "caption": {
+          "en": "With zero initial extension, 3,000 N/m yields a peak residual of 49.1 N·m. At 6,000 N/m the residual reverses and reaches 225.6 N·m in magnitude.",
+          "es": "Sin elongación inicial, con 3.000 N/m el momento residual pico es 49,1 N·m. Con 6.000 N/m el residual cambia de signo y alcanza 225,6 N·m en valor absoluto."
+        },
+        "panels": [
+          {
+            "en": "3,000 N/m",
+            "es": "3.000 N/m"
+          },
+          {
+            "en": "6,000 N/m",
+            "es": "6.000 N/m"
+          }
+        ],
+        "width": 720,
+        "height": 450
+      }
+    ],
+    "figure": {
+      "src": {
+        "en": "/exo-sim/media/stiffness-en.webp",
+        "es": "/exo-sim/media/stiffness-es.webp"
+      },
+      "alt": {
+        "en": "Plot of peak absolute moment by spring stiffness. The curve bottoms at 3,000 N/m and crosses above the baseline at 6,000 N/m.",
+        "es": "Gráfica del momento absoluto pico frente a la rigidez. Su mínimo ocurre en 3.000 N/m y el pico supera el caso sin asistencia en 6.000 N/m."
+      },
+      "caption": {
+        "en": "Same lift and a 15 cm moment arm, with zero initial extension across the stiffness sweep.",
+        "es": "Mismo levantamiento y brazo de 15 cm, con elongación inicial nula en todo el barrido de rigidez."
+      },
+      "width": 907,
+      "height": 459
+    }
   },
   {
     "slug": "grafos-mecanicos",
@@ -67,13 +176,52 @@
           "en": "I used a four-bar linkage to illustrate the method, then built a graph from the physical EEZYbotARM and implemented its vector-loop equations in Python.",
           "es": "Usé un mecanismo de cuatro barras para ilustrar el método. Luego construí el grafo del EEZYbotARM a partir del mecanismo físico e implementé sus ecuaciones de cierre en Python."
         }
+      },
+      {
+        "heading": {
+          "en": "What the model produces",
+          "es": "Qué produce el modelo"
+        },
+        "text": {
+          "en": "The notebook traces position, velocity, and acceleration and simulates the planar linkage under different applied torques. The report documents the assumptions behind those results.",
+          "es": "El cuaderno calcula posición, velocidad y aceleración y simula el mecanismo plano bajo distintos torques aplicados. El informe documenta los supuestos de esos resultados."
+        }
       }
     ],
     "website": {
       "en": "https://luisarodrigueza.com/grafos-mecanicos/?lang=en",
       "es": "https://luisarodrigueza.com/grafos-mecanicos/?lang=es"
     },
-    "repo": "https://github.com/LuigiToby/grafos-mecanicos"
+    "repo": "https://github.com/LuigiToby/grafos-mecanicos",
+    "media": [
+      {
+        "video": "/grafos-mecanicos/web-assets/media/cuatro-barras.mp4",
+        "poster": "/grafos-mecanicos/web-assets/media/cuatro-barras.webp",
+        "title": {
+          "en": "Four-bar linkage",
+          "es": "Mecanismo de cuatro barras"
+        },
+        "caption": {
+          "en": "Three moving links form a closed loop with the fixed ground link.",
+          "es": "Los eslabones móviles giran mientras la barra inferior permanece fija."
+        },
+        "width": 496,
+        "height": 346
+      }
+    ],
+    "figure": {
+      "src": "https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png",
+      "alt": {
+        "en": "Graph of the EEZYbotARM with three cycles marked in purple, orange, and green.",
+        "es": "Grafo del EEZYbotARM con tres ciclos distinguidos en morado, naranja y verde."
+      },
+      "caption": {
+        "en": "Independent cycles used to write the EEZYbotARM vector-loop equations.",
+        "es": "Ciclos usados para construir los cierres vectoriales del EEZYbotARM."
+      },
+      "width": 875,
+      "height": 555
+    }
   },
   {
     "slug": "matematicas-aplicadas",
@@ -117,7 +265,37 @@
       "en": "https://luisarodrigueza.com/IMEC4001/?lang=en",
       "es": "https://luisarodrigueza.com/IMEC4001/?lang=es"
     },
-    "repo": "https://github.com/LuigiToby/IMEC4001"
+    "repo": "https://github.com/LuigiToby/IMEC4001",
+    "media": [
+      {
+        "video": "/IMEC4001/web-assets/media/vibracion-barra.mp4",
+        "poster": "/IMEC4001/web-assets/media/vibracion-barra.webp",
+        "title": {
+          "en": "Vibration of a spring-supported bar",
+          "es": "Vibración de una barra con resorte"
+        },
+        "caption": {
+          "en": "The blue curve tracks displacement along the bar as time advances.",
+          "es": "La línea azul muestra el desplazamiento de la barra a medida que transcurre el tiempo."
+        },
+        "width": 700,
+        "height": 350
+      },
+      {
+        "video": "/IMEC4001/web-assets/media/modos-normales.mp4",
+        "poster": "/IMEC4001/web-assets/media/modos-normales.webp",
+        "title": {
+          "en": "Two normal modes",
+          "es": "Dos modos de vibración"
+        },
+        "caption": {
+          "en": "The masses move in phase in the first mode and in opposite directions in the second.",
+          "es": "Las dos masas oscilan en fase en el primer modo y en sentidos opuestos en el segundo."
+        },
+        "width": 1200,
+        "height": 400
+      }
+    ]
   },
   {
     "slug": "cccd2026",

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../../projects/portfolio.css" />
   <script src="../../../theme.js" defer></script>
   <script src="../../../language.js" defer></script>
+  <script src="../../../projects/preview.js" defer></script>
 </head>
 <body class="portfolio-content">
 <div class="site">
@@ -42,12 +43,24 @@
           <h1 class="portfolio-title">Cuadernos de Matemáticas Aplicadas</h1>
           <p class="portfolio-lead">Colección de soluciones en Python sobre vibraciones, ecuaciones de onda y sistemas dinámicos.</p>
           <div class="portfolio-actions">
-        <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/IMEC4001/?lang=es">Abrir sitio del proyecto <span aria-hidden="true">↗</span></a>
-        <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/IMEC4001">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/IMEC4001/?lang=es">Abrir sitio del proyecto <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/IMEC4001">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <figure class="portfolio-demo">
+          <video controls loop muted playsinline preload="none" poster="/IMEC4001/web-assets/media/vibracion-barra.webp"
+                 width="700" height="350" aria-label="Vibración de una barra con resorte">
+            <source src="/IMEC4001/web-assets/media/vibracion-barra.mp4" type="video/mp4" />
+            <a href="/IMEC4001/web-assets/media/vibracion-barra.mp4">Abrir video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>Vibración de una barra con resorte</strong><span>La línea azul muestra el desplazamiento de la barra a medida que transcurre el tiempo.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Reproducir Vibración de una barra con resorte" hidden></button>
+          </figcaption>
+        </figure>
       </header>
-      <div class="project-entry-details article-body">
+      <div class="project-entry-details">
+        <div class="article-body">
         <section>
           <h2>Deducir, calcular y contrastar</h2>
           <p>Parto de las ecuaciones del problema, implemento el cálculo en Python y uso gráficas y animaciones para ver cómo evoluciona la solución. Los cuadernos cubren vibraciones, la ecuación de onda en dos dimensiones y sistemas dinámicos.</p>
@@ -56,6 +69,20 @@
           <h2>Qué muestran las animaciones</h2>
           <p>La animación de la barra muestra cómo cambia el desplazamiento a lo largo de un sistema continuo. El ejemplo de dos masas hace visible la relación de fase de cada modo normal.</p>
         </section>
+        </div>
+      </div>
+      <div class="project-media-grid">
+        <figure class="portfolio-demo">
+          <video controls loop muted playsinline preload="none" poster="/IMEC4001/web-assets/media/modos-normales.webp"
+                 width="1200" height="400" aria-label="Dos modos de vibración">
+            <source src="/IMEC4001/web-assets/media/modos-normales.mp4" type="video/mp4" />
+            <a href="/IMEC4001/web-assets/media/modos-normales.mp4">Abrir video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>Dos modos de vibración</strong><span>Las dos masas oscilan en fase en el primer modo y en sentidos opuestos en el segundo.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Reproducir Dos modos de vibración" hidden></button>
+          </figcaption>
+        </figure>
       </div>
     </article>
   </main>

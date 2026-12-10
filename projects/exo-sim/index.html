@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../projects/portfolio.css" />
   <script src="../../theme.js" defer></script>
   <script src="../../language.js" defer></script>
+  <script src="../../projects/preview.js" defer></script>
 </head>
 <body class="portfolio-content">
 <div class="site">
@@ -42,17 +43,68 @@
           <h1 class="portfolio-title">exo-sim</h1>
           <p class="portfolio-lead">From a recorded lift to a five-link inverse-dynamics model. I used it to test how a passive spring changes the predicted hip moment.</p>
           <div class="portfolio-actions">
-        <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/exo-sim/">Open project site <span aria-hidden="true">↗</span></a>
-        <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/exo-sim">GitHub repository <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/exo-sim/">Open project site <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/exo-sim">GitHub repository <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <img class="project-entry-cover" src="/exo-sim/media/recording-and-model.webp" alt="" />
+        <figure class="portfolio-demo">
+          <div class="portfolio-comparison-labels"><span>Recorded lift</span><span>Inverse-dynamics model</span></div>
+          <video controls loop muted playsinline preload="none" poster="/exo-sim/media/recording-and-model.webp"
+                 width="608" height="500" aria-label="One lift, two views">
+            <source src="/exo-sim/media/recording-and-model.mp4" type="video/mp4" />
+            <a href="/exo-sim/media/recording-and-model.mp4">Open video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>One lift, two views</strong><span>The side-view recording and the original force animation are shown over the same time window.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Play One lift, two views" hidden></button>
+          </figcaption>
+        </figure>
       </header>
-      <div class="project-entry-details article-body">
+      <div class="project-entry-details">
+        <div class="article-body">
         <section>
-          <h2>Comparing assistance on the same motion</h2>
-          <p>The model reconstructs five segment angles from a recorded lift and uses Newton–Euler balances to compare passive spring settings. The project site shows the synchronized comparisons and includes the executed Python notebook and its input data.</p>
+          <h2>Reconstruct the lift</h2>
+          <p>The side-view pose estimate gives five segment angles. I unwrap the angles before smoothing and differentiating them so the 360° boundary does not create an artificial acceleration.</p>
         </section>
+        <section>
+          <h2>Solve the link balances</h2>
+          <p>The model prescribes the motion of five planar links and uses Newton–Euler balances to estimate reactions and moments at each time step. The 11 kg payload enters as an applied weight. A tension-only hip spring provides an assisting moment.</p>
+        </section>
+        <section>
+          <h2>What the sweep taught me</h2>
+          <p>At the same flexion, a stiffer spring provides more extension torque and can drive the residual moment past zero. I check the peak magnitude over the whole lift to screen spring settings before prototyping.</p>
+        </section>
+        </div>
+        <figure class="portfolio-demo">
+          <img src="/exo-sim/media/stiffness-en.webp" alt="Plot of peak absolute moment by spring stiffness. The curve bottoms at 3,000 N/m and crosses above the baseline at 6,000 N/m." width="907" height="459" loading="lazy" />
+          <figcaption>Same lift and a 15 cm moment arm, with zero initial extension across the stiffness sweep.</figcaption>
+        </figure>
+      </div>
+      <div class="project-media-grid">
+        <figure class="portfolio-demo">
+          <div class="portfolio-comparison-labels"><span>Without assistance</span><span>With spring assistance</span></div>
+          <video controls loop muted playsinline preload="none" poster="/exo-sim/media/spring-assistance.webp"
+                 width="720" height="450" aria-label="What the spring changes">
+            <source src="/exo-sim/media/spring-assistance.mp4" type="video/mp4" />
+            <a href="/exo-sim/media/spring-assistance.mp4">Open video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>What the spring changes</strong><span>The prescribed motion is identical in both cases. In this run, the peak absolute hip moment falls from 193 to 128 N·m with a 1,000 N/m spring and 100 mm of initial extension.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Play What the spring changes" hidden></button>
+          </figcaption>
+        </figure>
+        <figure class="portfolio-demo">
+          <div class="portfolio-comparison-labels"><span>3,000 N/m</span><span>6,000 N/m</span></div>
+          <video controls loop muted playsinline preload="none" poster="/exo-sim/media/stiffness-comparison.webp"
+                 width="720" height="450" aria-label="A stiffer spring can over-assist">
+            <source src="/exo-sim/media/stiffness-comparison.mp4" type="video/mp4" />
+            <a href="/exo-sim/media/stiffness-comparison.mp4">Open video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>A stiffer spring can over-assist</strong><span>With zero initial extension, 3,000 N/m yields a peak residual of 49.1 N·m. At 6,000 N/m the residual reverses and reaches 225.6 N·m in magnitude.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Play A stiffer spring can over-assist" hidden></button>
+          </figcaption>
+        </figure>
       </div>
     </article>
   </main>

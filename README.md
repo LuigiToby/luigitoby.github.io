@@ -16,11 +16,11 @@ Edit `projects/catalog.json` and run `python projects/build.py` from the reposit
 
 Entries appear in catalog order in one list. Standalone project entries can include short `sections` explaining the work. An entry with only a `slug`, `title`, `summary`, and `year` keeps its existing English page and gets a Spanish summary with a link to the full project details.
 
-Keep a published `slug` stable so existing links continue to work. `\cvprojectlink{slug}{Title}` links to a portfolio page from a CV, and `\cvacademiclink{URL}{Title}` links directly to a standalone site.
+Keep a published `slug` stable so existing links continue to work. CVs link to the portfolio entries in their corresponding language.
 
 Use an object with `en` and `es` keys for translated text. Shared fields such as repository URLs can remain strings.
 
-Use `website` and `repo` for a portfolio entry that links to a standalone project. An optional `cover` can point to an image hosted by that project. The Spanish index and entries use `/projects/es/` and `/projects/es/<slug>/`. Legacy paths under `/projects/<slug>/es/` redirect to the corresponding entry.
+Use `website` and `repo` for a portfolio entry that links to a standalone project. Optional `media` clips and `figure` images use URLs from the project that hosts them. The Spanish index and entries use `/projects/es/` and `/projects/es/<slug>/`. Legacy paths under `/projects/<slug>/es/` redirect to the corresponding entry.
 
 ## Update the reading challenge
 

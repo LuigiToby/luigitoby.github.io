@@ -6,32 +6,16 @@
   line-height: 1.05;
 }
 
-.project-link-list {
+.projects-index {
+  width: min(100%, 38rem);
+}
+
+.projects-index .item-list {
   display: grid;
   grid-auto-rows: 1fr;
-  gap: var(--s-12);
-  max-width: 56rem;
 }
 
-.project-link-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--s-20);
-  padding: var(--s-20) var(--s-24);
-  color: var(--text);
-  background: var(--bg-raised);
-  border: 1px solid var(--border-mid);
-  border-radius: 0.65rem;
-  transition: border-color var(--dur) var(--ease);
-}
-
-.project-link-card:hover,
-.project-link-card:focus-visible {
-  border-color: var(--text-muted);
-}
-
-.project-link-card:focus-visible,
+.projects-index .item-entry:focus-visible,
 .portfolio-action:focus-visible {
   outline-offset: 4px;
 }
@@ -41,18 +25,6 @@
   font: var(--t-12)/1.45 var(--mono);
 }
 
-.project-link-card h2 {
-  margin: var(--s-4) 0;
-  font-size: var(--t-20);
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.project-link-arrow {
-  color: var(--text-muted);
-  font-size: var(--t-20);
-}
-
 .project-entry-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -60,21 +32,12 @@
   gap: clamp(1.5rem, 5vw, 4rem);
 }
 
-.project-entry-header:has(.project-entry-cover) {
+.project-entry-header:has(> .portfolio-demo) {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 }
 
 .project-entry-header .portfolio-title {
   margin-top: var(--s-12);
-}
-
-.project-entry-cover {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--border-mid);
-  border-radius: 0.65rem;
-  background: #fff;
-  object-fit: contain;
 }
 
 .portfolio-lead {
@@ -121,8 +84,7 @@
 
 .project-entry-details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--s-24);
+  gap: var(--s-32);
   margin-top: var(--s-40);
   padding-top: var(--s-24);
   border-top: 1px solid var(--border-mid);
@@ -131,6 +93,99 @@
 .project-entry-details h2 {
   margin: 0 0 var(--s-8);
 }
+
+.project-entry-details:has(> .portfolio-demo) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+}
+
+.project-entry-details section + section {
+  margin-top: var(--s-24);
+}
+
+.project-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--s-24);
+  margin-top: var(--s-40);
+}
+
+.project-media-grid > :only-child {
+  max-width: 46rem;
+}
+
+.portfolio-demo {
+  overflow: hidden;
+  align-self: start;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-mid);
+  border-radius: 0.75rem;
+}
+
+.portfolio-demo video,
+.portfolio-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+.portfolio-demo figcaption {
+  padding: var(--s-12) var(--s-16);
+  color: var(--text-muted);
+  font-size: var(--t-13);
+  line-height: 1.5;
+}
+
+.portfolio-demo figcaption strong {
+  display: block;
+  margin-bottom: var(--s-4);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.portfolio-demo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+.portfolio-demo-play {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--border-mid);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.portfolio-demo-play::before {
+  content: "";
+  margin-left: 0.15rem;
+  border-top: 0.35rem solid transparent;
+  border-bottom: 0.35rem solid transparent;
+  border-left: 0.55rem solid currentColor;
+}
+
+.portfolio-demo-play:hover { background: var(--text); color: var(--bg); }
+.portfolio-demo-play[hidden] { display: none; }
+
+.portfolio-comparison-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: var(--t-12);
+  text-align: center;
+}
+
+.portfolio-comparison-labels span { padding: var(--s-8) var(--s-4); }
+.portfolio-comparison-labels span + span { border-left: 1px solid var(--border-mid); }
 
 .portfolio-language {
   display: flex;
@@ -148,7 +203,8 @@
 }
 
 @media (max-width: 760px) {
-  .project-entry-header:has(.project-entry-cover) {
+  .project-entry-header:has(> .portfolio-demo),
+  .project-entry-details:has(> .portfolio-demo) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -157,10 +213,5 @@
   .portfolio-content .header-inner,
   .portfolio-content .header-nav {
     gap: var(--s-8);
-  }
-
-  .project-link-card {
-    gap: var(--s-12);
-    padding: var(--s-16);
   }
 }

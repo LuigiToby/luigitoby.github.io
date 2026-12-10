@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="../../../projects/portfolio.css" />
   <script src="../../../theme.js" defer></script>
   <script src="../../../language.js" defer></script>
+  <script src="../../../projects/preview.js" defer></script>
 </head>
 <body class="portfolio-content">
 <div class="site">
@@ -42,12 +43,24 @@
           <h1 class="portfolio-title">Grafos Mecánicos</h1>
           <p class="portfolio-lead">Representación de mecanismos planares mediante grafos y aplicación al análisis cinemático y dinámico del EEZYbotARM.</p>
           <div class="portfolio-actions">
-        <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/grafos-mecanicos/?lang=es">Abrir sitio del proyecto <span aria-hidden="true">↗</span></a>
-        <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/grafos-mecanicos">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/grafos-mecanicos/?lang=es">Abrir sitio del proyecto <span aria-hidden="true">↗</span></a>
+            <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/grafos-mecanicos">Repositorio en GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <figure class="portfolio-demo">
+          <video controls loop muted playsinline preload="none" poster="/grafos-mecanicos/web-assets/media/cuatro-barras.webp"
+                 width="496" height="346" aria-label="Mecanismo de cuatro barras">
+            <source src="/grafos-mecanicos/web-assets/media/cuatro-barras.mp4" type="video/mp4" />
+            <a href="/grafos-mecanicos/web-assets/media/cuatro-barras.mp4">Abrir video</a>
+          </video>
+          <figcaption class="portfolio-demo-caption">
+            <div><strong>Mecanismo de cuatro barras</strong><span>Los eslabones móviles giran mientras la barra inferior permanece fija.</span></div>
+            <button class="portfolio-demo-play" type="button" aria-label="Reproducir Mecanismo de cuatro barras" hidden></button>
+          </figcaption>
+        </figure>
       </header>
-      <div class="project-entry-details article-body">
+      <div class="project-entry-details">
+        <div class="article-body">
         <section>
           <h2>La decisión de modelado</h2>
           <p>Representé los eslabones y las uniones como un grafo. Cada ciclo independiente indica qué vectores deben cerrar y permite escribir las restricciones de un mecanismo plano de forma sistemática.</p>
@@ -56,7 +69,17 @@
           <h2>Del mecanismo al brazo robótico</h2>
           <p>Usé un mecanismo de cuatro barras para ilustrar el método. Luego construí el grafo del EEZYbotARM a partir del mecanismo físico e implementé sus ecuaciones de cierre en Python.</p>
         </section>
+        <section>
+          <h2>Qué produce el modelo</h2>
+          <p>El cuaderno calcula posición, velocidad y aceleración y simula el mecanismo plano bajo distintos torques aplicados. El informe documenta los supuestos de esos resultados.</p>
+        </section>
+        </div>
+        <figure class="portfolio-demo">
+          <img src="https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png" alt="Grafo del EEZYbotARM con tres ciclos distinguidos en morado, naranja y verde." width="875" height="555" loading="lazy" />
+          <figcaption>Ciclos usados para construir los cierres vectoriales del EEZYbotARM.</figcaption>
+        </figure>
       </div>
+
     </article>
   </main>
   <footer class="site-footer">
