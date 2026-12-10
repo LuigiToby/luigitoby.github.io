@@ -15,7 +15,21 @@
       "en": "https://luisarodrigueza.com/exo-sim/",
       "es": "https://luisarodrigueza.com/exo-sim/es/"
     },
-    "cover": "/exo-sim/media/recording-and-model.webp"
+    "cover": "/exo-sim/media/recording-and-model.webp",
+    "repo": "https://github.com/LuigiToby/exo-sim",
+    "course": "IMEC 3709",
+    "sections": [
+      {
+        "heading": {
+          "en": "Comparing assistance on the same motion",
+          "es": "Comparar la asistencia con el mismo movimiento"
+        },
+        "text": {
+          "en": "The model reconstructs five segment angles from a recorded lift and uses Newton–Euler balances to compare passive spring settings. The project site shows the synchronized comparisons and includes the executed Python notebook and its input data.",
+          "es": "El modelo reconstruye cinco ángulos segmentales a partir de un levantamiento grabado y usa balances de Newton–Euler para comparar configuraciones de un resorte pasivo. El sitio muestra las comparaciones sincronizadas e incluye el notebook de Python ejecutado y sus datos."
+        }
+      }
+    ]
   },
   {
     "slug": "grafos-mecanicos",
@@ -32,31 +46,7 @@
       "en": "Featured project",
       "es": "Proyecto destacado"
     },
-    "kind": {
-      "en": "Featured project",
-      "es": "Proyecto destacado"
-    },
     "course": "MATE 1018",
-    "subject": {
-      "en": "Graph Theory",
-      "es": "Teoría de Grafos"
-    },
-    "media": [
-      {
-        "video": "media/cuatro-barras.mp4",
-        "poster": "media/cuatro-barras.webp",
-        "title": {
-          "en": "Four-bar linkage",
-          "es": "Mecanismo de cuatro barras"
-        },
-        "caption": {
-          "en": "Three moving links form a closed loop with the fixed ground link.",
-          "es": "Los eslabones móviles giran mientras la barra inferior permanece fija."
-        },
-        "width": 496,
-        "height": 346
-      }
-    ],
     "sections": [
       {
         "heading": {
@@ -77,50 +67,13 @@
           "en": "I used a four-bar linkage to illustrate the method, then built a graph from the physical EEZYbotARM and implemented its vector-loop equations in Python.",
           "es": "Usé un mecanismo de cuatro barras para ilustrar el método. Luego construí el grafo del EEZYbotARM a partir del mecanismo físico e implementé sus ecuaciones de cierre en Python."
         }
-      },
-      {
-        "heading": {
-          "en": "What the model produces",
-          "es": "Qué produce el modelo"
-        },
-        "text": {
-          "en": "The notebook traces position, velocity, and acceleration and simulates the planar linkage under different applied torques. The report documents the assumptions behind those results.",
-          "es": "El cuaderno calcula posición, velocidad y aceleración y simula el mecanismo plano bajo distintos torques aplicados. El informe documenta los supuestos de esos resultados."
-        }
       }
     ],
-    "figure": {
-      "src": "https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png",
-      "alt": {
-        "en": "Graph of the EEZYbotARM with three cycles marked in purple, orange, and green.",
-        "es": "Grafo del EEZYbotARM con tres ciclos distinguidos en morado, naranja y verde."
-      },
-      "caption": {
-        "en": "Independent cycles used to write the EEZYbotARM vector-loop equations.",
-        "es": "Ciclos usados para construir los cierres vectoriales del EEZYbotARM."
-      },
-      "width": 875,
-      "height": 555
+    "website": {
+      "en": "https://luisarodrigueza.com/grafos-mecanicos/?lang=en",
+      "es": "https://luisarodrigueza.com/grafos-mecanicos/?lang=es"
     },
-    "resources": [
-      {
-        "title": {
-          "en": "Open animated notebook (Spanish)",
-          "es": "Abrir cuaderno animado"
-        },
-        "url": "https://luisarodrigueza.com/grafos-mecanicos/cuaderno.html"
-      },
-      {
-        "title": {
-          "en": "Project materials",
-          "es": "Ver materiales del proyecto"
-        },
-        "url": {
-          "en": "https://luisarodrigueza.com/grafos-mecanicos/?lang=en",
-          "es": "https://luisarodrigueza.com/grafos-mecanicos/?lang=es"
-        }
-      }
-    ]
+    "repo": "https://github.com/LuigiToby/grafos-mecanicos"
   },
   {
     "slug": "matematicas-aplicadas",
@@ -137,45 +90,7 @@
       "en": "Academic collection",
       "es": "Colección académica"
     },
-    "kind": {
-      "en": "Academic collection",
-      "es": "Colección académica"
-    },
     "course": "IMEC 4001",
-    "subject": {
-      "en": "Applied Mathematics",
-      "es": "Matemáticas Aplicadas"
-    },
-    "media": [
-      {
-        "video": "media/vibracion-barra.mp4",
-        "poster": "media/vibracion-barra.webp",
-        "title": {
-          "en": "Vibration of a spring-supported bar",
-          "es": "Vibración de una barra con resorte"
-        },
-        "caption": {
-          "en": "The blue curve tracks displacement along the bar as time advances.",
-          "es": "La línea azul muestra el desplazamiento de la barra a medida que transcurre el tiempo."
-        },
-        "width": 700,
-        "height": 350
-      },
-      {
-        "video": "media/modos-normales.mp4",
-        "poster": "media/modos-normales.webp",
-        "title": {
-          "en": "Two normal modes",
-          "es": "Dos modos de vibración"
-        },
-        "caption": {
-          "en": "The masses move in phase in the first mode and in opposite directions in the second.",
-          "es": "Las dos masas oscilan en fase en el primer modo y en sentidos opuestos en el segundo."
-        },
-        "width": 1200,
-        "height": 400
-      }
-    ],
     "sections": [
       {
         "heading": {
@@ -198,18 +113,11 @@
         }
       }
     ],
-    "resources": [
-      {
-        "title": {
-          "en": "Browse notebooks (Spanish)",
-          "es": "Explorar los cuadernos"
-        },
-        "url": {
-          "en": "https://luisarodrigueza.com/IMEC4001/?lang=en",
-          "es": "https://luisarodrigueza.com/IMEC4001/?lang=es"
-        }
-      }
-    ]
+    "website": {
+      "en": "https://luisarodrigueza.com/IMEC4001/?lang=en",
+      "es": "https://luisarodrigueza.com/IMEC4001/?lang=es"
+    },
+    "repo": "https://github.com/LuigiToby/IMEC4001"
   },
   {
     "slug": "cccd2026",

@@ -8,13 +8,12 @@
   <title>Mechanical Graphs — Luis Alejandro Rodríguez Arenas</title>
   <link rel="canonical" href="https://luisarodrigueza.com/projects/grafos-mecanicos/" />
   <link rel="alternate" hreflang="en" href="https://luisarodrigueza.com/projects/grafos-mecanicos/" />
-  <link rel="alternate" hreflang="es" href="https://luisarodrigueza.com/projects/grafos-mecanicos/es/" />
+  <link rel="alternate" hreflang="es" href="https://luisarodrigueza.com/projects/es/grafos-mecanicos/" />
   <link rel="icon" href="../../assets/profile.jpg" type="image/jpeg" />
   <link rel="stylesheet" href="../../style.css" />
   <link rel="stylesheet" href="../../projects/portfolio.css" />
   <script src="../../theme.js" defer></script>
   <script src="../../language.js" defer></script>
-  <script src="../../projects/preview.js" defer></script>
 </head>
 <body class="portfolio-content">
 <div class="site">
@@ -29,63 +28,35 @@
         <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
         <nav class="portfolio-language" aria-label="Language">
           <a class="ctrl-btn" href="/projects/grafos-mecanicos/" lang="en" data-site-language="en" aria-current="true">EN</a>
-          <a class="ctrl-btn" href="/projects/grafos-mecanicos/es/" lang="es" data-site-language="es">ES</a>
+          <a class="ctrl-btn" href="/projects/es/grafos-mecanicos/" lang="es" data-site-language="es">ES</a>
         </nav>
       </div>
     </div>
   </header>
   <main class="page-content project-content">
     <a class="page-back" href="/projects/">← Projects</a>
-    <article class="portfolio-entry">
-      <header class="portfolio-hero">
-        <div class="portfolio-intro">
-          <p class="section-label">Featured project</p>
+    <article class="project-entry">
+      <header class="project-entry-header">
+        <div>
+          <p class="project-link-meta">MATE 1018 · Featured project · 2026</p>
           <h1 class="portfolio-title">Mechanical Graphs</h1>
-          <p class="portfolio-meta">MATE 1018 · Graph Theory · 2026</p>
           <p class="portfolio-lead">Using graph cycles to derive the motion constraints of planar mechanisms and analyze the EEZYbotARM.</p>
           <div class="portfolio-actions">
-            <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/grafos-mecanicos/cuaderno.html">Open animated notebook (Spanish) <span aria-hidden="true">↗</span></a>
-            <a class="portfolio-action portfolio-action-secondary" href="https://luisarodrigueza.com/grafos-mecanicos/?lang=en">Project materials <span aria-hidden="true">↗</span></a>
+        <a class="portfolio-action portfolio-action-primary" href="https://luisarodrigueza.com/grafos-mecanicos/?lang=en">Open project site <span aria-hidden="true">↗</span></a>
+        <a class="portfolio-action portfolio-action-secondary" href="https://github.com/LuigiToby/grafos-mecanicos">GitHub repository <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="portfolio-demo">
-          <video controls loop muted playsinline preload="none" poster="/projects/grafos-mecanicos/media/cuatro-barras.webp"
-                 width="496" height="346" aria-label="Four-bar linkage">
-            <source src="/projects/grafos-mecanicos/media/cuatro-barras.mp4" type="video/mp4" />
-            <a href="/projects/grafos-mecanicos/media/cuatro-barras.mp4">Download animation</a>
-          </video>
-          <figcaption class="portfolio-demo-caption">
-            <div>
-              <strong>Four-bar linkage</strong>
-              <span>Three moving links form a closed loop with the fixed ground link.</span>
-            </div>
-            <button type="button" class="portfolio-demo-play" aria-label="Play Four-bar linkage" hidden></button>
-          </figcaption>
-        </figure>
       </header>
-      <div class="portfolio-details">
-        <div class="portfolio-story article-body">
-          <section>
-            <h2>The modeling decision</h2>
-            <p>I represented the links and joints as a graph. An independent cycle tells me which vectors must close, giving me a systematic way to write the constraints for a planar mechanism.</p>
-          </section>
-          <section>
-            <h2>From a linkage to the robot arm</h2>
-            <p>I used a four-bar linkage to illustrate the method, then built a graph from the physical EEZYbotARM and implemented its vector-loop equations in Python.</p>
-          </section>
-          <section>
-            <h2>What the model produces</h2>
-            <p>The notebook traces position, velocity, and acceleration and simulates the planar linkage under different applied torques. The report documents the assumptions behind those results.</p>
-          </section>
-        </div>
-        <div class="portfolio-support">
-        <figure class="portfolio-demo">
-          <img src="https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png" alt="Graph of the EEZYbotARM with three cycles marked in purple, orange, and green." width="875" height="555" loading="lazy" />
-          <figcaption>Independent cycles used to write the EEZYbotARM vector-loop equations.</figcaption>
-        </figure>
-        </div>
+      <div class="project-entry-details article-body">
+        <section>
+          <h2>The modeling decision</h2>
+          <p>I represented the links and joints as a graph. An independent cycle tells me which vectors must close, giving me a systematic way to write the constraints for a planar mechanism.</p>
+        </section>
+        <section>
+          <h2>From a linkage to the robot arm</h2>
+          <p>I used a four-bar linkage to illustrate the method, then built a graph from the physical EEZYbotARM and implemented its vector-loop equations in Python.</p>
+        </section>
       </div>
-
     </article>
   </main>
   <footer class="site-footer">

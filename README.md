@@ -14,13 +14,13 @@ A static personal website for projects, reading, and CVs. It is hosted on GitHub
 
 Edit `projects/catalog.json` and run `python projects/build.py` from the repository root. The command updates the projects index and the generated project pages. Commit the catalog and generated HTML together. `python projects/build.py --check` verifies that the HTML is up to date.
 
-For a new project page, copy an entry that has `sections` and `resources`. The first resource is the main link on the project page. Projects with `media` get a visual card in the index and use their first clip in the page header. Use MP4 clips and WebP posters with paths relative to the project folder. The order in the catalog determines the order within each group. An entry with only a `slug`, `title`, `summary`, and `year` links to an existing project page.
+Entries appear in catalog order in one list. Standalone project entries can include short `sections` explaining the work. An entry with only a `slug`, `title`, `summary`, and `year` keeps its existing English page and gets a Spanish summary with a link to the full project details.
 
-Keep a published `slug` stable so links from the CV continue to work. `\cvprojectlink{slug}{Title}` in a CV section links to that portfolio page. A project can change where its technical materials live by updating its `resources` URLs.
+Keep a published `slug` stable so existing links continue to work. `\cvprojectlink{slug}{Title}` links to a portfolio page from a CV, and `\cvacademiclink{URL}{Title}` links directly to a standalone site.
 
-Use an object with `en` and `es` keys for translated text in the catalog. Shared fields such as clip paths can remain strings. The English URLs keep their current paths and the Spanish versions use `/es/` beneath the corresponding index or entry.
+Use an object with `en` and `es` keys for translated text. Shared fields such as repository URLs can remain strings.
 
-Use `website` and `cover` for a standalone project with its own Pages site. The catalog links directly to that site, and previously published portfolio entry paths redirect to it. The exo-sim site and notebook are maintained in the [exo-sim repository](https://github.com/LuigiToby/exo-sim).
+Use `website` and `repo` for a portfolio entry that links to a standalone project. An optional `cover` can point to an image hosted by that project. The Spanish index and entries use `/projects/es/` and `/projects/es/<slug>/`. Legacy paths under `/projects/<slug>/es/` redirect to the corresponding entry.
 
 ## Update the reading challenge
 
