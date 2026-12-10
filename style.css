@@ -595,6 +595,13 @@ img { display: block; max-width: 100%; }
   color: var(--text-muted);
 }
 
+.project-content { width: 100%; }
+.project-list { max-width: 46rem; }
+.project-heading .page-title { font-size: clamp(var(--t-28), 5vw, var(--t-44)); }
+.project-heading .section-label { margin-bottom: var(--s-12); }
+.project-resources { margin-top: var(--s-40); }
+.project-list .item-entry:focus-visible { outline-offset: 4px; }
+
 .item-list {
   display: flex;
   flex-direction: column;
@@ -717,6 +724,7 @@ img { display: block; max-width: 100%; }
 
 .article-body figure img {
   width: 100%;
+  height: auto;
   border: 1px solid var(--border);
 }
 
@@ -796,6 +804,7 @@ img { display: block; max-width: 100%; }
   }
 
   .item-meta { display: none; }
+  .project-list .item-meta:not([aria-hidden]) { display: inline; }
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────────── */

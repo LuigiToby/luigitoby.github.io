@@ -1,106 +1,80 @@
+"""Build and validate every LaTeX CV variant."""
+
+import argparse
+import os
 from pathlib import Path
+import re
 import subprocess
-import shutil
-
-ROOT = Path(__file__).parent.resolve()
-LOCALES_DIR = ROOT / "locales"
-PROFILES_DIR = ROOT / "profiles"
-
-BUILD_DIR = ROOT / "build"
-OUTPUT_DIR = ROOT / "output"
-
-BUILD_DIR.mkdir(exist_ok=True)
-OUTPUT_DIR.mkdir(exist_ok=True)
+import tempfile
 
 
-def discover_languages():
-    return sorted(
-        f.stem
-        for f in LOCALES_DIR.glob("*.tex")
+ROOT = Path(__file__).resolve().parent
+
+
+def build_variant(language, profile, work_dir):
+    name = f"{profile}_{language}"
+    variant_dir = work_dir / name
+    variant_dir.mkdir()
+    source = variant_dir / f"{name}.tex"
+    source.write_text(
+        f"\\def\\lang{{{language}}}\n"
+        f"\\def\\profile{{{profile}}}\n"
+        "\\input{main.tex}\n",
+        encoding="utf-8",
     )
 
-
-def discover_profiles():
-    return sorted(
-        f.stem
-        for f in PROFILES_DIR.glob("*.tex")
-    )
-
-
-def write_build_config(lang, profile):
-
-    config = BUILD_DIR / "config.tex"
-
-    config.write_text(
-        f"\\def\\lang{{{lang}}}\n"
-        f"\\def\\profile{{{profile}}}\n",
-        encoding="utf-8"
-    )
-
-
-def build(lang, profile):
-
-    write_build_config(lang, profile)
-
-    pdf_name = f"{profile}_{lang}.pdf"
-
-    print(f"Building {pdf_name}")
-
-    try:
-
-        subprocess.run(
-            [
-                "latexmk",
-                "-pdf",
-                "-interaction=nonstopmode",
-                "main.tex"
-            ],
-            cwd=ROOT,
-            check=True
-        )
-
-        shutil.copy2(
-            ROOT / "main.pdf",
-            OUTPUT_DIR / pdf_name
-        )
-
-        print(f"✓ {pdf_name}")
-
-    except subprocess.CalledProcessError:
-
-        print(f"✗ Failed: {pdf_name}")
-
-
-def clean():
-
+    print(f"Building {name}.pdf", flush=True)
     subprocess.run(
-        ["latexmk", "-c"],
-        cwd=ROOT
+        [
+            "latexmk",
+            "-pdf",
+            "-halt-on-error",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            f"-outdir={variant_dir.as_posix()}",
+            source.as_posix(),
+        ],
+        cwd=ROOT,
+        check=True,
     )
+
+    pdf = source.with_suffix(".pdf")
+    info = subprocess.check_output(
+        ["pdfinfo", str(pdf)], text=True, env={**os.environ, "LC_ALL": "C"}
+    )
+    pages = re.search(r"^Pages:\s+(\d+)$", info, re.MULTILINE)
+    if not pages:
+        raise ValueError(f"Could not read the page count of {pdf.name}.")
+    if pages[1] != "1":
+        raise ValueError(f"{pdf.name} has {pages[1]} pages. The CV must fit on one page.")
+    return pdf
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "output")
+    output_dir = parser.parse_args().output_dir.resolve()
 
-    languages = discover_languages()
-    profiles = discover_profiles()
+    languages = sorted(path.stem for path in (ROOT / "locales").glob("*.tex"))
+    profiles = sorted(path.stem for path in (ROOT / "profiles").glob("*.tex"))
+    if not languages or not profiles:
+        parser.error("The CV requires at least one locale and one profile.")
 
-    print("Languages:", languages)
-    print("Profiles:", profiles)
+    try:
+        output_dir.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".cv-build-", dir=output_dir) as temp:
+            pdfs = [
+                build_variant(language, profile, Path(temp))
+                for profile in profiles
+                for language in languages
+            ]
+            for pdf in pdfs:
+                pdf.replace(output_dir / pdf.name)
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        parser.exit(1, f"CV build failed. {error}\n")
 
-    for profile in profiles:
-        for lang in languages:
-            build(lang, profile)
-
-    clean()
-
-    print("\nDone.")
+    print(f"Wrote {len(pdfs)} one-page CVs to {output_dir}")
 
 
 if __name__ == "__main__":
     main()
-    
-languages = discover_languages()
-profiles = discover_profiles()
-
-print("Languages:", languages)
-print("Profiles:", profiles)

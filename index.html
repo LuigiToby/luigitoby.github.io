@@ -7,6 +7,7 @@
   <link rel="icon" href="assets/profile.jpg" type="image/x-icon">
   <title>main</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="theme.js" defer></script>
 </head>
 <body>
 
@@ -21,7 +22,7 @@
         <a href="bookshelf/" class="nav-link">bookshelf</a>
       </nav>
       <div class="header-controls">
-        <button id="mode-toggle" class="ctrl-btn" aria-label="Toggle theme">○</button>
+        <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
         <button id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
       </div>
     </div>
@@ -113,6 +114,16 @@
               <span class="section-link-title" id="explore-projects">Projects</span>
               <span class="section-link-desc" id="explore-projects-desc">Things I build</span>
             </a>
+            <!-- projects:begin -->
+            <a class="section-link" href="projects/grafos-mecanicos/" lang="es">
+              <span class="section-link-title">Grafos Mecánicos</span>
+              <span class="section-link-desc">MATE 1018</span>
+            </a>
+            <a class="section-link" href="projects/matematicas-aplicadas/" lang="es">
+              <span class="section-link-title">Cuadernos de Matemáticas Aplicadas</span>
+              <span class="section-link-desc">IMEC 4001</span>
+            </a>
+            <!-- projects:end -->
             <a class="section-link" href="bookshelf/">
               <span class="section-link-title" id="explore-bookshelf">Bookshelf</span>
               <span class="section-link-desc" id="explore-bookshelf-desc">Things I enjoy</span>
@@ -202,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
     en: {
       major:               'Mechanical Engineering · Computational Mathematics',
       bioLabel:            'About',
+      themeLabel:          'Light theme',
       bioFile:             'assets/bio.en.md',
       cvLabel:             'CV',
       cvOpenAcademic:      'Open Academic CV',
@@ -217,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     es: {
       major:               'Ingeniería Mecánica · Matemáticas Computacionales',
       bioLabel:            'Sobre mí',
+      themeLabel:          'Tema claro',
       bioFile:             'assets/bio.es.md',
       cvLabel:             'CV',
       cvOpenAcademic:      'Abrir CV Académico',
@@ -232,6 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fr: {
       major:               'Génie mécanique · Mathématiques computationnelles',
       bioLabel:            'À propos',
+      themeLabel:          'Thème clair',
       bioFile:             'assets/bio.fr.md',
       cvLabel:             'CV',
       cvOpenAcademic:      'Ouvrir le CV Académique',
@@ -316,6 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('explore-label').textContent        = t.exploreLabel;
     document.getElementById('explore-projects').textContent     = t.exploreProjects;
     document.getElementById('explore-projects-desc').textContent = t.exploreProjectsDesc;
+    document.getElementById('mode-toggle').setAttribute('aria-label', t.themeLabel);
     document.getElementById('explore-bookshelf').textContent   = t.exploreBookshelf;
     document.getElementById('explore-bookshelf-desc').textContent = t.explorePlayDesc;
     document.getElementById('links-label').textContent          = t.linksLabel;
@@ -347,22 +362,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   setLang(LANGS[langIdx]);
-
-  // ── Theme toggle ─────────────────────────────────────────────
-  const modeBtn = document.getElementById('mode-toggle');
-
-  function applyTheme(isLight) {
-    document.body.classList.toggle('light-mode', isLight);
-    modeBtn.textContent = isLight ? '●' : '○';
-  }
-
-  applyTheme(localStorage.getItem('mode') === 'light');
-
-  modeBtn.addEventListener('click', () => {
-    const isLight = !document.body.classList.contains('light-mode');
-    applyTheme(isLight);
-    localStorage.setItem('mode', isLight ? 'light' : 'dark');
-  });
 
 });
 </script>

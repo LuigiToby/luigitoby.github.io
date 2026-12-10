@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "grafos-mecanicos",
+    "lang": "es",
+    "title": "Grafos Mecánicos",
+    "summary": "Representación de mecanismos planares mediante grafos y aplicación al análisis cinemático y dinámico del EEZYbotARM.",
+    "year": "2026",
+    "category": "Featured project",
+    "kind": "Proyecto destacado",
+    "course": "MATE 1018",
+    "subject": "Teoría de Grafos",
+    "home": true,
+    "sections": [
+      {
+        "heading": "El problema",
+        "text": "¿Cómo pasar del dibujo de un mecanismo articulado a un modelo que permita calcular su movimiento? Usé los ciclos de un grafo para construir las ecuaciones de cierre de un mecanismo plano."
+      },
+      {
+        "heading": "Mi aporte",
+        "text": "Implementé el método en Python y lo ilustré con un mecanismo de cuatro barras. En el EEZYbotARM, construí el grafo a partir del mecanismo físico y usé sus ciclos independientes para plantear los cierres vectoriales."
+      },
+      {
+        "heading": "Resultado",
+        "text": "El cuaderno reproduce el análisis de posición, velocidad y aceleración del submecanismo planar y simula su movimiento bajo distintas entradas de torque. Las animaciones permiten seguir el movimiento del modelo y el informe documenta las ecuaciones y los supuestos."
+      }
+    ],
+    "figure": {
+      "src": "https://luisarodrigueza.com/grafos-mecanicos/figuras/eezybotarm_taller_grafo.png",
+      "alt": "Grafo del EEZYbotARM con tres ciclos distinguidos en morado, naranja y verde.",
+      "caption": "Ciclos usados para construir los cierres vectoriales del EEZYbotARM.",
+      "width": 875,
+      "height": 555
+    },
+    "resources": [
+      {
+        "title": "Ver materiales del proyecto",
+        "description": "Cuaderno, informe y presentación.",
+        "url": "https://luisarodrigueza.com/grafos-mecanicos/"
+      }
+    ]
+  },
+  {
+    "slug": "matematicas-aplicadas",
+    "lang": "es",
+    "title": "Cuadernos de Matemáticas Aplicadas",
+    "summary": "Colección de soluciones en Python sobre vibraciones, ecuaciones de onda y sistemas dinámicos.",
+    "year": "2026",
+    "category": "Academic collection",
+    "kind": "Colección académica",
+    "course": "IMEC 4001",
+    "subject": "Matemáticas Aplicadas",
+    "home": true,
+    "sections": [
+      {
+        "heading": "Qué reúne la colección",
+        "text": "La colección reúne soluciones de IMEC 4001 en las que combino deducciones analíticas, cálculos en Python y gráficas. Los cuadernos cubren, entre otros temas, las vibraciones de una barra con resorte, los modos de la ecuación de onda en dos dimensiones y el comportamiento de sistemas dinámicos."
+      },
+      {
+        "heading": "Cómo recorrerla",
+        "text": "El índice lleva a versiones HTML que se pueden leer en el navegador. Los cuadernos muestran las ecuaciones y los pasos de cálculo junto con sus resultados."
+      }
+    ],
+    "resources": [
+      {
+        "title": "Explorar los cuadernos",
+        "description": "Índice de soluciones de IMEC 4001.",
+        "url": "https://luisarodrigueza.com/IMEC4001/"
+      }
+    ]
+  },
+  {
+    "slug": "cccd2026",
+    "title": "Concurso Colombiano de Cohetería Deportiva 2026",
+    "summary": "SpaceTech Rocketry — desarrollo de dos vehículos para la competencia colombiana de cohetería.",
+    "year": "2026"
+  },
+  {
+    "slug": "L1cert",
+    "title": "Second Cut of Colombia L1 Certification",
+    "summary": "Built, launch and recovery of high power rockets for SpaceTech L1 certification campaign",
+    "year": "2026"
+  },
+  {
+    "slug": "cccd2025",
+    "title": "Concurso Colombiano de Cohetería Deportiva 2025",
+    "summary": "Designed and launched a collegiate high-power glass fiber rocket. Led aerodynamic design and systems integration. Flight completed; recovery was unsuccessful due to an ejection charge failure.",
+    "year": "2025"
+  }
+]

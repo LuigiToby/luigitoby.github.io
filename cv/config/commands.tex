@@ -37,34 +37,30 @@
 }
 
 % --------------------------------------------------
-% Generic Entry
+% Dated Entry
 % --------------------------------------------------
-%
-% #1 Institution / Organization / Project
-% #2 Role / Degree / Position
-% #3 Location
-% #4 Date Range
-%
-% Example:
-%
-% \cventry
-%     {Universidad de los Andes}
-%     {BS Mechanical Engineering}
-%     {Bogotá, Colombia}
-%     {2024 -- Present}
-%
-
-\newcommand{\cvedu}[3]{
-\textbf{#1}
-\hfill
-{\small #3}
-
-\par
-
-#2
-
-\vspace{0.4em}
+% #1 Title, #2 Date, #3 Description
+\newcommand{\cventry}[3]{
+\textbf{#1}\hfill\mbox{\small #2}\par\nobreak
+#3\par
+\entryspace
 }
+
+\newcommand{\cvedu}[3]{\cventry{#1}{#3}{#2}}
+\let\cvaward\cventry
+\let\cvexperience\cventry
+\newcommand{\cvproject}[3]{%
+  \begingroup
+  \renewcommand{\entryspace}{\vspace{0.1em}}%
+  \cventry{#1}{#2}{#3}%
+  \endgroup
+}
+\newcommand{\cvprojectlink}[2]{\href{\SiteURL/projects/#1/}{#2}}
+\newcommand{\cvacademicprojectlink}[2]{{\hypersetup{urlcolor=projectamber}\cvprojectlink{#1}{#2}}}
+\newcommand{\cvskilllink}[2]{{\hypersetup{urlcolor=terminalgreen}\href{\SiteURL/#1}{#2}}}
+\newcommand{\cvenglishcert}[1]{\cvskilllink{assets/certs/CO00126502534-01-08-2026-ETRF.pdf}{#1}}
+
+\newcommand{\cvemployer}[1]{{\small\itshape #1}\par\nobreak}
 
 % --------------------------------------------------
 % Skill Group
@@ -94,46 +90,4 @@
 }
 {
 \end{itemize}
-}
-
-% \cvproject
-% \cvleadership
-
-\newcommand{\cvaward}[3]{
-
-\textbf{#1}
-\hfill
-{\small #2}
-
-\par
-
-#3
-
-\vspace{0.4em}
-
-}
-
-
-\newcommand{\cvproject}[3]{
-\noindent
-{\small #2}
-\hspace{1em}
-\textbf{#1}
-\par
-#3
-\vspace{0.6em}
-}   
-
-\newcommand{\cvexperience}[3]{
-
-\textbf{#1}
-\hfill
-{\small #2}
-
-\par
-
-#3
-
-\vspace{0.4em}
-
 }
