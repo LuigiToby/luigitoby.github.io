@@ -108,9 +108,11 @@ def render_index(catalog, lang):
         path = escape(website) if website else project_path(project["slug"], lang if "sections" in project else "en")
         metadata = " · ".join(value for value in (project.get("category"), project["year"]) if value)
         cover = project.get("cover")
-        if cover or project.get("media"):
-            poster = escape(cover if cover else project_path(project['slug']) + project["media"][0]["poster"])
-            feature = " portfolio-card-wide" if cover or project["media"][0].get("panels") else ""
+        media = project.get("media", [])
+        if cover or media:
+            poster = escape(cover or project_path(project['slug']) + media[0]["poster"])
+            wide = project.get("wide_card") or (media and media[0].get("panels"))
+            feature = " portfolio-card-wide" if wide else ""
             cards.append(f"""      <a class="portfolio-card{feature}" href="{path}">
         <img class="portfolio-card-image" src="{poster}" alt="" />
         <div class="portfolio-card-copy">
