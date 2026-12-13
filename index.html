@@ -339,15 +339,32 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   }
 
-  for (const button of languageButtons) {
-    button.addEventListener('click', () => setLang(button.dataset.siteLanguage));
+  function readHomeLanguage() {
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (Object.hasOwn(T, requested)) {
+      siteLanguage.save(requested);
+      return requested;
+    }
+    return siteLanguage.read();
   }
 
-  setLang(siteLanguage.read());
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => {
+      const language = button.dataset.siteLanguage;
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', language);
+        history.replaceState(null, '', url);
+      }
+      setLang(language);
+    });
+  }
 
+  setLang(readHomeLanguage());
   window.addEventListener('pageshow', event => {
-    const saved = siteLanguage.read();
-    if (event.persisted && document.documentElement.lang !== saved) setLang(saved);
+    if (!event.persisted) return;
+    const language = readHomeLanguage();
+    if (document.documentElement.lang !== language) setLang(language);
   });
 
 });
