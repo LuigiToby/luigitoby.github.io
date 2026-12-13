@@ -93,17 +93,17 @@ function renderHeader(meta) {
     ['Status',       meta.status],
   ];
 
-  const row     = document.createElement('div');
+  const row     = document.createElement('dl');
   row.className = 'article-meta';
 
   FIELDS.forEach(([key, val]) => {
     if (!val) return;
     const item     = document.createElement('div');
     item.className = 'meta-item';
-    const k        = document.createElement('span');
+    const k        = document.createElement('dt');
     k.className    = 'meta-key';
     k.textContent  = key;
-    const v        = document.createElement('span');
+    const v        = document.createElement('dd');
     v.className    = 'meta-val';
     v.textContent  = val;
     item.appendChild(k);

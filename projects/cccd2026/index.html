@@ -10,6 +10,7 @@
   <title>CCCD2026 — SpaceTech</title>
 
   <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="../project-page.css" />
   <script src="../../theme.js" defer></script>
 
   <style>
@@ -23,6 +24,7 @@
     */
 
     .cccd-page {
+      width: 100%;
       max-width: var(--page-max);
       margin: 0 auto;
       padding: var(--s-40) var(--page-px) var(--s-64);
@@ -35,9 +37,7 @@
     .cccd-page,
     .cccd-page section,
     .cccd-page .card,
-    .cccd-page .requirement,
-    .cccd-page .countdown,
-    .cccd-page .progress {
+    .cccd-page .requirement {
       transition:
         background-color var(--dur) var(--ease),
         color var(--dur) var(--ease),
@@ -48,96 +48,8 @@
       margin: 0 auto;
     }
 
-    .hero {
-      min-height: 72vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .eyebrow {
-      margin: 0 0 20px;
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-family: var(--heading);
-      margin: 0;
-      font-size: clamp(3.5rem, 12vw, 9rem);
-      line-height: 0.88;
-      letter-spacing: -0.07em;
-      font-weight: 800;
-    }
-
-    .hero-subtitle {
-      max-width: 680px;
-      margin: 32px 0 0;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      color: var(--text-muted);
-    }
-
-    .meta {
-      margin-top: 42px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 28px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .countdown-wrap {
-      margin-top: 56px;
-      max-width: 620px;
-    }
-
-    .countdown-title {
-      margin-bottom: 10px;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      color: var(--text-muted);
-    }
-
-    .countdown {
-      border: 1px solid var(--text);
-      padding: 20px;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .value {
-      font-size: clamp(1.6rem, 5vw, 2.6rem);
-      line-height: 1;
-      font-weight: 800;
-    }
-
-    .label {
-      margin-top: 7px;
-      color: var(--text-muted);
-      font-size: 0.58rem;
-      letter-spacing: 0.18em;
-    }
-
-    .progress {
-      height: 3px;
-      margin-top: 20px;
-      background: var(--glass-track-bg);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: 0;
-      height: 100%;
-      background: var(--text);
-      transition: width 0.1s linear;
+    .section-nav {
+      margin: var(--s-24) 0;
     }
 
     section {
@@ -279,11 +191,6 @@
         padding-top: var(--s-24);
       }
 
-      .hero {
-        min-height: auto;
-        padding: 40px 0 80px;
-      }
-
       .grid,
       .vehicles {
         grid-template-columns: 1fr;
@@ -291,14 +198,6 @@
 
       .requirements {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .timer-grid {
-        gap: 8px;
-      }
-
-      .countdown {
-        padding: 16px;
       }
 
     }
@@ -324,58 +223,48 @@
     </header>
 
     <main class="cccd-page">
-      <nav class="header-nav" aria-label="On this page">
-        <a href="#overview" class="nav-link">overview</a>
-        <a href="#vehicles" class="nav-link">vehicles</a>
-        <a href="#mission" class="nav-link">mission</a>
-      </nav>
+      <header class="article-header project-heading">
+        <h1 class="page-title">Concurso Colombiano de Cohetería Deportiva 2026</h1>
+        <dl class="article-meta">
+          <div class="meta-item">
+            <dt class="meta-key">Type</dt>
+            <dd class="meta-val">Competition</dd>
+          </div>
+          <div class="meta-item">
+            <dt class="meta-key">Domain</dt>
+            <dd class="meta-val">Aerospace Engineering / High-Power Rocketry</dd>
+          </div>
+          <div class="meta-item">
+            <dt class="meta-key">Organization</dt>
+            <dd class="meta-val">Universidad de los Andes · SpaceTech Rocketry</dd>
+          </div>
+          <div class="meta-item">
+            <dt class="meta-key">Period</dt>
+            <dd class="meta-val">2026</dd>
+          </div>
+          <div class="meta-item">
+            <dt class="meta-key">Role</dt>
+            <dd class="meta-val">Director, SpaceTech Rocketry</dd>
+          </div>
+          <div class="meta-item">
+            <dt class="meta-key">Status</dt>
+            <dd class="meta-val">Completed</dd>
+          </div>
+        </dl>
+      </header>
+      <hr class="rule" />
 
-      <section class="hero" style="border-top: 0; padding-top: 0;">
-        <p class="eyebrow">Universidad de los Andes · SpaceTech Rocketry</p>
-
-        <h1>CCCD<br>2026</h1>
-
-        <p class="hero-subtitle">
+      <p class="project-lead">
           A university rocketry campaign focused on building reliable competition
           systems while developing the engineering capabilities required for the
           next generation of SpaceTech vehicles.
         </p>
 
-        <div class="meta">
-          <span>Colombian Collegiate Rocketry Competition</span>
-          <span>2026</span>
-          <span>SpaceTech Rocketry</span>
-        </div>
-
-        <div class="countdown-wrap">
-          <div class="countdown-title">CCCD2026 · 06 NOV 2026</div>
-
-          <div class="countdown" id="countdown-panel">
-            <div class="timer-grid">
-              <div>
-                <div class="value" id="days">--</div>
-                <div class="label">DAYS</div>
-              </div>
-              <div>
-                <div class="value" id="hours">--</div>
-                <div class="label">HRS</div>
-              </div>
-              <div>
-                <div class="value" id="minutes">--</div>
-                <div class="label">MIN</div>
-              </div>
-              <div>
-                <div class="value" id="seconds">--</div>
-                <div class="label">SEC</div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <div class="progress-fill" id="progress"></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <nav class="header-nav section-nav" aria-label="On this page">
+        <a href="#overview" class="nav-link">overview</a>
+        <a href="#vehicles" class="nav-link">vehicles</a>
+        <a href="#mission" class="nav-link">mission</a>
+      </nav>
 
       <section id="overview">
         <p class="section-label">01 / Overview</p>
@@ -547,68 +436,5 @@
 
   </div>
 
-  <script>
-    /*
-      Countdown configuration.
-
-      The project notes currently use 06 November 2026 as the common
-      deadline for the PDR, CDR, web challenges, and oral presentation.
-      Change TARGET_DATE when the official launch date is confirmed.
-    */
-    const TARGET_DATE = "2026-11-06T12:00:00-05:00";
-
-    // Used only to calculate the visual progress bar.
-    const START_DATE = "2026-08-15T09:00:00-05:00";
-
-    const target = new Date(TARGET_DATE).getTime();
-    const start = new Date(START_DATE).getTime();
-
-    const pad = (value) => String(value).padStart(2, "0");
-
-    function updateCountdown() {
-      const now = Date.now();
-      let diff = target - now;
-
-      if (diff <= 0) {
-        document.getElementById("countdown-panel").innerHTML = `
-          <div style="
-            font-size: 1.3rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-          ">CCCD2026 — GO</div>
-        `;
-        return;
-      }
-
-      const days = Math.floor(diff / 86400000);
-      diff %= 86400000;
-
-      const hours = Math.floor(diff / 3600000);
-      diff %= 3600000;
-
-      const minutes = Math.floor(diff / 60000);
-      diff %= 60000;
-
-      const seconds = Math.floor(diff / 1000);
-
-      document.getElementById("days").textContent = pad(days);
-      document.getElementById("hours").textContent = pad(hours);
-      document.getElementById("minutes").textContent = pad(minutes);
-      document.getElementById("seconds").textContent = pad(seconds);
-
-      const progress = Math.min(
-        1,
-        Math.max(0, (now - start) / (target - start))
-      );
-
-      document.getElementById("progress").style.width =
-        (progress * 100).toFixed(2) + "%";
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 250);
-
-  </script>
-  
 </body>
 </html>

@@ -5,26 +5,14 @@
 
 .project-page-wide { max-width: var(--page-max); }
 
-.project-heading .page-title {
-  font-size: clamp(var(--t-28), 4.5vw, var(--t-44));
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-}
-
-.project-heading .page-desc {
+.project-lead {
   max-width: 58ch;
   color: var(--text-muted);
   font-size: var(--t-17);
   line-height: 1.55;
 }
 
-.project-meta {
-  margin-bottom: var(--s-12);
-  color: var(--text-muted);
-  font: var(--t-12)/1.55 var(--mono);
-}
-
-.project-heading .page-title + .project-meta { margin-top: var(--s-12); }
+.project-lead .page-desc { font-size: inherit; }
 
 .project-section {
   margin-top: var(--s-32);
@@ -41,6 +29,11 @@
 
 .project-section > p { margin-bottom: var(--s-16); }
 
+.project-lead + .project-section {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .project-hero,
 .project-detail,
 .project-gallery {
@@ -50,11 +43,9 @@
 
 .project-hero {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
+  align-items: start;
   gap: var(--s-40);
 }
-
-.project-hero .article-header { margin-bottom: 0; }
 
 .project-detail {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
@@ -143,7 +134,7 @@
   gap: var(--s-8);
 }
 
-.project-heading .project-actions { margin-top: var(--s-20); }
+.project-lead .project-actions { margin-top: var(--s-20); }
 
 .project-link {
   display: inline-flex;
