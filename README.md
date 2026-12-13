@@ -12,15 +12,11 @@ A static personal website for projects, reading, and CVs. It is hosted on GitHub
 
 ## Edit the project catalog
 
-Edit `projects/catalog.json` and run `python projects/build.py` from the repository root. The command updates the projects index and the generated project pages. Commit the catalog and generated HTML together. `python projects/build.py --check` verifies that the HTML is up to date.
+Edit `projects/catalog.json` and run `python projects/build.py` from the repository root. Commit the catalog and generated HTML together. `python projects/build.py --check` verifies that the HTML is up to date.
 
-Entries appear in catalog order in one list. Standalone project entries can include short `sections` explaining the work. An entry with only a `slug`, `title`, `summary`, and `year` keeps its existing English page and gets a Spanish summary with a link to the full project details.
+Entries appear in catalog order on `/projects/` and `/projects/es/`. Each entry uses `slug`, `title`, `summary`, and `year`. Use an object with `en` and `es` keys for translated text or URLs.
 
-Keep a published `slug` stable so existing links continue to work. CVs link to the portfolio entries in their corresponding language.
-
-Use an object with `en` and `es` keys for translated text. Shared fields such as repository URLs can remain strings.
-
-Use `website` and `repo` for a portfolio entry that links to a standalone project. Optional `media` clips and `figure` images use URLs from the project that hosts them. The Spanish index and entries use `/projects/es/` and `/projects/es/<slug>/`. Legacy paths under `/projects/<slug>/es/` redirect to the corresponding entry.
+Set `website` for a project published from its own repository. The index and CVs link directly to those sites. Without `website`, both indexes link to the existing page at `/projects/<slug>/`. Old portfolio entry URLs redirect to the project. Keep published slugs stable so shared links keep working.
 
 ## Update the reading challenge
 
