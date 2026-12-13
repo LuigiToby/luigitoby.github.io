@@ -26,7 +26,11 @@
       </nav>
       <div class="header-controls">
         <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
-        <button id="lang-toggle" class="ctrl-btn" aria-label="Switch language">EN</button>
+        <nav class="portfolio-language" aria-label="Language" id="site-languages">
+          <button type="button" class="ctrl-btn" lang="en" data-site-language="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" lang="es" data-site-language="es" aria-label="Español" aria-pressed="false">ES</button>
+          <button type="button" class="ctrl-btn" lang="fr" data-site-language="fr" aria-label="Français" aria-pressed="false">FR</button>
+        </nav>
       </div>
     </div>
   </header>
@@ -286,9 +290,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ── Translations ────────────────────────────────────────────
+  const languageMenu = document.getElementById('site-languages');
+  const languageButtons = languageMenu.querySelectorAll('button[data-site-language]');
+  const languageLabels = { en: 'Language', es: 'Idioma', fr: 'Langue' };
+
   function setLang(lang) {
     const t = T[lang];
     document.documentElement.lang = lang;
+    languageMenu.setAttribute('aria-label', languageLabels[lang]);
+    for (const button of languageButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.siteLanguage === lang));
+    }
 
     document.getElementById('major').textContent                = t.major;
     document.getElementById('bio-label').textContent            = t.bioLabel;
@@ -327,25 +339,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   }
 
-  const LANGS   = ['en', 'es', 'fr'];
-  let langIdx = LANGS.indexOf(siteLanguage.read());
-  const langBtn = document.getElementById('lang-toggle');
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => setLang(button.dataset.siteLanguage));
+  }
 
-  langBtn.addEventListener('click', () => {
-    langIdx = (langIdx + 1) % LANGS.length;
-    siteLanguage.save(LANGS[langIdx]);
-    langBtn.textContent = LANGS[langIdx].toUpperCase();
-    setLang(LANGS[langIdx]);
-  });
-
-  langBtn.textContent = LANGS[langIdx].toUpperCase();
-  setLang(LANGS[langIdx]);
+  setLang(siteLanguage.read());
 
   window.addEventListener('pageshow', event => {
-    if (!event.persisted || LANGS[langIdx] === siteLanguage.read()) return;
-    langIdx = LANGS.indexOf(siteLanguage.read());
-    langBtn.textContent = LANGS[langIdx].toUpperCase();
-    setLang(LANGS[langIdx]);
+    const saved = siteLanguage.read();
+    if (event.persisted && document.documentElement.lang !== saved) setLang(saved);
   });
 
 });

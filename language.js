@@ -17,8 +17,75 @@ const siteLanguage = {
   },
 };
 
-for (const link of document.querySelectorAll('[data-site-language]')) {
-  link.addEventListener('click', () => siteLanguage.save(link.dataset.siteLanguage));
+const headerControls = document.querySelector('.site-header .header-controls');
+
+if (headerControls) {
+  let menu = headerControls.querySelector('.portfolio-language');
+  if (!menu) {
+    menu = document.createElement('nav');
+    menu.className = 'portfolio-language';
+    menu.setAttribute('aria-label', 'Language');
+
+    const current = document.createElement('span');
+    current.className = 'ctrl-btn';
+    current.lang = document.documentElement.lang;
+    current.textContent = current.lang.toUpperCase();
+    current.setAttribute('aria-current', 'true');
+    menu.append(current);
+    headerControls.append(menu);
+  }
+
+  const languages = { en: 'English', es: 'Español', fr: 'Français' };
+  for (const [lang, name] of Object.entries(languages)) {
+    const available = menu.querySelector(`.ctrl-btn[lang="${lang}"]`);
+    if (available) {
+      menu.append(available);
+      continue;
+    }
+
+    const option = document.createElement('span');
+    option.className = 'language-option';
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ctrl-btn';
+    button.lang = lang;
+    button.textContent = lang.toUpperCase();
+    button.setAttribute('aria-label', name);
+    button.setAttribute('aria-disabled', 'true');
+    button.setAttribute('aria-describedby', `language-note-${lang}`);
+
+    const note = document.createElement('span');
+    note.id = `language-note-${lang}`;
+    note.className = 'language-note';
+    note.lang = 'en';
+    note.setAttribute('role', 'tooltip');
+    note.textContent = 'Sorry, not yet implemented :c';
+
+    option.addEventListener('pointerenter', () => delete option.dataset.dismissed);
+    button.addEventListener('focus', () => delete option.dataset.dismissed);
+    option.addEventListener('keydown', event => {
+      if (event.key === 'Escape') option.dataset.dismissed = '';
+    });
+
+    option.append(button, note);
+    menu.append(option);
+  }
+}
+
+for (const control of document.querySelectorAll('[data-site-language]')) {
+  control.addEventListener('click', () => siteLanguage.save(control.dataset.siteLanguage));
+}
+
+const projectsBack = document.querySelector('[data-projects-back]');
+if (projectsBack) {
+  const previous = document.referrer ? new URL(document.referrer) : null;
+  const fromProjects = previous?.origin === location.origin && previous.pathname.startsWith('/projects/');
+  const spanish = fromProjects ? previous.pathname.startsWith('/projects/es/') : siteLanguage.read() === 'es';
+  if (spanish) {
+    projectsBack.href = '/projects/es/';
+    projectsBack.textContent = '← Proyectos';
+  }
 }
 
 if (document.body.hasAttribute('data-site-copy')) {

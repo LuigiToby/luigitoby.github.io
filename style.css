@@ -217,6 +217,7 @@ img { display: block; max-width: 100%; }
 
 .portfolio-language {
   display: flex;
+  align-items: center;
   gap: var(--s-8);
 }
 
@@ -229,6 +230,38 @@ img { display: block; max-width: 100%; }
 
 .portfolio-language .ctrl-btn {
   font-size: var(--t-12);
+}
+
+.portfolio-language span.ctrl-btn { cursor: default; }
+
+.language-option {
+  position: relative;
+  display: flex;
+}
+
+.portfolio-language [aria-disabled="true"] {
+  color: var(--text-muted);
+  cursor: help;
+  text-decoration: line-through;
+}
+
+.language-note {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  z-index: 1;
+  padding: var(--s-8) var(--s-12);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font: var(--t-12)/1.5 var(--sans);
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.language-option:not([data-dismissed]):is(:hover, :focus-within) .language-note {
+  visibility: visible;
 }
 
 @media (max-width: 420px) {

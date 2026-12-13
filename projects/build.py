@@ -11,10 +11,10 @@ PROJECTS = Path(__file__).resolve().parent
 SITE = "https://luisarodrigueza.com"
 UI = {
     "en": {
-        "main": "main", "projects": "Projects", "bookshelf": "bookshelf", "theme": "Light theme", "language": "Language",
+        "main": "main", "projects": "Projects", "subtitle": "Things I build.", "bookshelf": "bookshelf", "theme": "Light theme", "language": "Language",
     },
     "es": {
-        "main": "inicio", "projects": "Proyectos", "bookshelf": "biblioteca", "theme": "Tema claro", "language": "Idioma",
+        "main": "inicio", "projects": "Proyectos", "subtitle": "Cosas que construyo.", "bookshelf": "biblioteca", "theme": "Tema claro", "language": "Idioma",
     },
 }
 
@@ -106,13 +106,16 @@ def render_index(catalog, lang):
         <div class="item-meta">{escape(project['year'])}</div>
       </a>""")
     items = "\n".join(cards)
-    content = f"""    <div class="index-header">
+    base = "../" if lang == "en" else "../../"
+    back = "Inicio" if lang == "es" else "Main"
+    content = f"""    <a class="page-back" href="{base}" data-site-language="{lang}">← {back}</a>
+    <div class="index-header">
       <h1 class="page-title">{labels['projects']}</h1>
+      <p class="page-desc">{labels['subtitle']}</p>
     </div>
     <div class="item-list">
 {items}
     </div>"""
-    base = "../" if lang == "en" else "../../"
     return page(labels["projects"], f"{labels['projects']} · Luis Alejandro Rodríguez Arenas", lang, base,
                 project_path(lang=lang), content)
 
