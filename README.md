@@ -18,6 +18,12 @@ Entries appear in catalog order on `/projects/` and `/projects/es/`. Each entry 
 
 Set `website` for a project published from its own repository. The index and CVs link directly to those sites. Without `website`, both indexes link to the existing page at `/projects/<slug>/`. Old portfolio entry URLs redirect to the project. Keep published slugs stable so shared links keep working.
 
+## Standalone project layout
+
+The standalone sites use `/style.css` for the site header, type, and theme, and `/projects/project-page.css` for project headings, galleries, and resource links. The project repositories own their HTML, images, videos, and documents.
+
+Use a `project-page` main, an `article-header project-heading` for the title and metadata, `project-section` for content blocks, and `project-gallery` with `project-media` figures for images and videos. For documents and notebooks, use `project-resources` with `project-resource` rows and `project-link` actions. The [Mechanical Graphs page](https://github.com/LuigiToby/grafos-mecanicos/blob/main/index.html) shows the layout with a gallery and a resource list.
+
 ## Update the reading challenge
 
 The reading challenge is generated from an Obsidian vault. Run:

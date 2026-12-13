@@ -39,8 +39,8 @@
         <!-- Identity -->
         <section class="identity">
           <img src="assets/profile.jpg" alt="Luis Alejandro Rodríguez Arenas" class="profile-img" />
-          <div>
-            <h1 class="name" id="typewriter"></h1>
+          <div class="identity-copy">
+            <h1 class="name"><span id="typewriter">Luis Alejandro Rodríguez Arenas</span></h1>
             <p class="subtitle" id="major">Mechanical Engineering · Computational Mathematics</p>
           </div>
         </section>
@@ -178,26 +178,37 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   // ── Typewriter ──────────────────────────────────────────────
-  const FULL_NAME = 'Luis Alejandro Rodríguez Arenas';
-  const nameEl    = document.getElementById('typewriter');
-  let charIndex   = 0;
+  const nameEl = document.getElementById('typewriter');
+  const fullName = nameEl.textContent;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const cursor = document.createElement('span');
-  cursor.className = 'cursor';
+  if (!motion.matches) {
+    nameEl.parentElement.setAttribute('aria-label', fullName);
+    nameEl.setAttribute('aria-hidden', 'true');
 
-  function typeWriter() {
-    nameEl.textContent = FULL_NAME.slice(0, charIndex);
-    nameEl.appendChild(cursor);
-    if (charIndex < FULL_NAME.length) {
-      charIndex++;
-      setTimeout(typeWriter, 75);
-    } else {
-      // Hold cursor briefly, then remove it
-      setTimeout(() => cursor.remove(), 1200);
+    const text = document.createTextNode('');
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    nameEl.replaceChildren(text, cursor);
+    let visibleCharacters = 0;
+
+    function typeName() {
+      if (motion.matches) {
+        text.data = fullName;
+        cursor.remove();
+        return;
+      }
+      visibleCharacters++;
+      text.data = fullName.slice(0, visibleCharacters);
+      if (visibleCharacters < fullName.length) {
+        setTimeout(typeName, 75);
+      } else {
+        setTimeout(() => cursor.remove(), 1200);
+      }
     }
-  }
 
-  typeWriter();
+    setTimeout(typeName, 75);
+  }
 
   // ── Translations ────────────────────────────────────────────
   const T = {

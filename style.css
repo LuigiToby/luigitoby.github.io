@@ -23,6 +23,7 @@
 
   /* Typography */
   --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --heading: Helvetica, Arial, sans-serif;
   --mono: 'IBM Plex Mono', 'Menlo', 'Courier New', monospace;
 
   /* Type scale (rem, base 16px) */
@@ -62,7 +63,6 @@
   --header-height:    64px;
   --header-padding:   var(--s-12);
   --name-size:        var(--t-44);
-  --name-size-mobile: var(--t-28);
   --profile-size:     76px;
   --toggle-size:      40px;
   --links-columns:    3;
@@ -215,6 +215,29 @@ img { display: block; max-width: 100%; }
 }
 .ctrl-btn:hover { color: var(--text); }
 
+.portfolio-language {
+  display: flex;
+  gap: var(--s-8);
+}
+
+.portfolio-language [aria-current="true"],
+.portfolio-language [aria-pressed="true"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.portfolio-language .ctrl-btn {
+  font-size: var(--t-12);
+}
+
+@media (max-width: 420px) {
+  .header-inner,
+  .header-nav {
+    gap: var(--s-8);
+  }
+}
+
 /* ─── Page Content ────────────────────────────────────────────── */
 .page-content {
   max-width: var(--page-max);
@@ -289,9 +312,19 @@ img { display: block; max-width: 100%; }
   margin-top: var(--s-4);
 }
 
+.identity-copy {
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+
 .name {
-  font-family: var(--sans);
-  font-size: var(--t-44);
+  font-family: var(--heading);
+  font-size: var(--name-size);
+  /* Reserve room for the full name and its caret at every animation step. */
+  font-size: min(var(--name-size), 6.1cqi);
+  white-space: nowrap;
   font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -583,6 +616,7 @@ img { display: block; max-width: 100%; }
 }
 
 .page-title {
+  font-family: var(--heading);
   font-size: var(--t-24);
   font-weight: 300;
   letter-spacing: -0.015em;
@@ -788,8 +822,6 @@ img { display: block; max-width: 100%; }
     --s-40:     1.75rem;
     --s-64:     2.5rem;
   }
-
-  .name     { font-size: var(--t-28); }
 
   .identity {
     flex-direction: column;

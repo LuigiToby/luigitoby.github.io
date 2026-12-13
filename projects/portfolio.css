@@ -10,25 +10,3 @@
 .projects-index .item-entry:focus-visible {
   outline-offset: 4px;
 }
-
-.portfolio-language {
-  display: flex;
-  gap: var(--s-8);
-}
-
-.portfolio-language [aria-current="true"] {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.portfolio-language .ctrl-btn {
-  font-size: var(--t-12);
-}
-
-@media (max-width: 420px) {
-  .portfolio-content .header-inner,
-  .portfolio-content .header-nav {
-    gap: var(--s-8);
-  }
-}

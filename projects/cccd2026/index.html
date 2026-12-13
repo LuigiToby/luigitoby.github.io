@@ -10,6 +10,7 @@
   <title>CCCD2026 — SpaceTech</title>
 
   <link rel="stylesheet" href="../../style.css" />
+  <script src="../../theme.js" defer></script>
 
   <style>
     html {
@@ -31,10 +32,6 @@
       border-bottom: 0;
     }
 
-    .cccd-page .site-header {
-      background: var(--bg);
-    }
-
     .cccd-page,
     .cccd-page section,
     .cccd-page .card,
@@ -45,45 +42,6 @@
         background-color var(--dur) var(--ease),
         color var(--dur) var(--ease),
         border-color var(--dur) var(--ease);
-    }
-
-    .site {
-      min-height: 100vh;
-    }
-
-    .site-header {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: var(--page-max);
-      margin: 0 auto;
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .header-name {
-      border: 0;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .header-nav {
-      display: flex;
-      gap: 24px;
-      font-size: 0.8rem;
-    }
-
-    .nav-link {
-      border: 0;
-      color: var(--text-muted);
-    }
-
-    .nav-link.active {
-      color: var(--text);
     }
 
     main {
@@ -106,6 +64,7 @@
     }
 
     h1 {
+      font-family: var(--heading);
       margin: 0;
       font-size: clamp(3.5rem, 12vw, 9rem);
       line-height: 0.88;
@@ -342,9 +301,6 @@
         padding: 16px;
       }
 
-      .header-nav {
-        gap: 12px;
-      }
     }
   </style>
 </head>
@@ -357,18 +313,22 @@
         <a href="../../" class="header-name">main</a>
 
         <nav class="header-nav" aria-label="Main navigation">
-          <a href="#overview" class="nav-link active">overview</a>
-          <a href="#vehicles" class="nav-link">vehicles</a>
-          <a href="#mission" class="nav-link">mission</a>
+          <a href="../" class="nav-link active">projects</a>
+          <a href="../../bookshelf/" class="nav-link">bookshelf</a>
         </nav>
 
         <div class="header-controls">
-          <button id="mode-toggle" class="ctrl-btn" aria-label="Toggle theme">○</button>
+          <button type="button" id="mode-toggle" class="ctrl-btn" aria-label="Light theme" aria-pressed="false" hidden>○</button>
         </div>
       </div>
     </header>
 
     <main class="cccd-page">
+      <nav class="header-nav" aria-label="On this page">
+        <a href="#overview" class="nav-link">overview</a>
+        <a href="#vehicles" class="nav-link">vehicles</a>
+        <a href="#mission" class="nav-link">mission</a>
+      </nav>
 
       <section class="hero" style="border-top: 0; padding-top: 0;">
         <p class="eyebrow">Universidad de los Andes · SpaceTech Rocketry</p>
@@ -648,37 +608,7 @@
     updateCountdown();
     setInterval(updateCountdown, 250);
 
-    /*
-      Use the site's existing theme class:
-      body.light-mode
-
-      Persist the choice so the project page behaves like the rest
-      of the personal site.
-    */
-    const modeToggle = document.getElementById("mode-toggle");
-
-    function applyTheme(mode) {
-      document.body.classList.toggle("light-mode", mode === "light");
-      if (modeToggle) {
-        modeToggle.textContent = mode === "light" ? "●" : "○";
-      }
-    }
-
-    const savedTheme = localStorage.getItem("theme");
-    applyTheme(savedTheme === "light" ? "light" : "dark");
-
-    if (modeToggle) {
-      modeToggle.addEventListener("click", () => {
-        const nextMode = document.body.classList.contains("light-mode")
-          ? "dark"
-          : "light";
-
-        applyTheme(nextMode);
-        localStorage.setItem("theme", nextMode);
-      });
-    }
   </script>
   
-  <script src="../project.js"></script>
 </body>
 </html>
