@@ -36,6 +36,18 @@ def is_reading_book(text: str, meta: dict[str, str]) -> bool:
     return "book" in normalized and not normalized.intersection(excluded)
 
 
+def format_authors(raw: str) -> str:
+    """Render either one author or a YAML list of Obsidian author links."""
+    links = re.findall(r"\[\[([^\]]+)\]\]", raw)
+    if links:
+        names = [item.split("|")[-1].strip() for item in links]
+    elif raw.strip().startswith("["):
+        names = [a or b for a, b in re.findall(r'"([^"]*)"|\'([^\']*)\'', raw)]
+    else:
+        names = [raw]
+    return ", ".join(name.strip().strip("[]\"'") for name in names if name.strip())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -63,7 +75,7 @@ def main() -> None:
             continue
         books_by_year.setdefault(year, []).append({
             "title": path.stem,
-            "author": re.sub(r"^\[\[|\]\]$", "", meta.get("autor", "")),
+            "author": format_authors(meta.get("autor", "")),
             "final": meta["final"],
             "rating": meta.get("rating", ""),
             "pages": pages,
