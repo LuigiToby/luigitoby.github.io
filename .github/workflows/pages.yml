@@ -28,7 +28,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           mkdir -p "$RUNNER_TEMP/site"
-          git archive HEAD -- . ':(exclude).github' ':(exclude)cv/output' \
+          git archive HEAD -- . ':(exclude).github' ':(exclude)cv/output' ':(exclude)legacy' \
             | tar -xf - -C "$RUNNER_TEMP/site"
 
       - name: Build and check all CV versions
