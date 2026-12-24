@@ -164,9 +164,14 @@ def main():
             if website and lang == "es":
                 legacy = PROJECTS / slug / "es" / "index.html"
                 outputs[legacy] = render_redirect(project["title"], website, lang)
+        l1_target = SITE + "/l1/" + ("?lang=es" if lang == "es" else "")
         outputs[PROJECTS / locale / "L1cert" / "index.html"] = render_redirect(
-            "L1 Certification" if lang == "en" else "Certificación L1", SITE + "/bookshelf/L1cert/", lang
+            "L1 Certification" if lang == "en" else "Certificación L1", l1_target, lang
         )
+
+    outputs[PROJECTS.parent / "bookshelf" / "L1cert" / "index.html"] = render_redirect(
+        "LU1S · Tripoli L1 Certification", SITE + "/l1/", "en"
+    )
 
     for path, content in outputs.items():
         current = path.read_text(encoding="utf-8") if path.is_file() else None
