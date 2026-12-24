@@ -1,0 +1,118 @@
+.cansat {
+  width: 100%;
+  --campaign-accent: #e5ad63;
+}
+
+.light-mode .cansat { --campaign-accent: #805014; }
+.cansat [id] { scroll-margin-top: calc(var(--header-height) + 1.4rem); }
+.cansat :focus-visible { outline: 2px solid var(--campaign-accent); outline-offset: 4px; }
+
+.cansat .article-meta { gap: .85rem 2rem; }
+.cansat .article-meta dt,
+.mission-facts dt {
+  color: var(--text-muted);
+  font: var(--t-11)/1.5 var(--mono);
+}
+
+.campaign-cover { margin-block: clamp(1.8rem, 4.5vw, 3.8rem) 1.3rem; }
+.cover-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: .75rem 2rem;
+  align-items: end;
+  margin-bottom: 1.4rem;
+}
+
+.cover-intro h2 {
+  font-size: clamp(3rem, 9vw, 7.4rem);
+  font-weight: 600;
+  line-height: .94;
+  letter-spacing: -.085em;
+}
+
+.cover-intro h2 span { color: var(--campaign-accent); font-weight: 400; }
+.cover-intro p { color: var(--text-muted); max-width: 32ch; line-height: 1.55; }
+
+.cover-plates { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: .65rem; }
+.cansat .photo-plate {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(.28rem, .75vw, .55rem);
+  border: 1px solid var(--border-mid);
+  background: var(--bg-raised);
+}
+
+.cansat .photo-plate a { display: block; padding: 0; border: 0; overflow: hidden; background: var(--bg); }
+.cansat .photo-plate img { display: block; width: 100%; height: auto; border: 0; }
+.cansat .photo-plate figcaption {
+  margin: 0;
+  padding: .54rem .25rem .23rem;
+  color: var(--text-muted);
+  font: var(--t-11)/1.5 var(--mono);
+}
+
+.cansat .cover-plates img { height: clamp(14rem, 37vw, 30rem); object-fit: cover; }
+.cansat .cover-portrait img { object-position: center 40%; }
+
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem clamp(.9rem, 3vw, 2rem);
+  border-block: 1px solid var(--border-mid);
+  padding-block: .86rem;
+}
+
+.chapter-nav a { font: var(--t-12)/1.5 var(--mono); color: var(--text-muted); text-decoration: none; }
+.chapter-nav a:hover { color: var(--text); }
+
+.cansat .article-body { font-size: 1rem; line-height: 1.68; }
+.cansat .chapter { padding-block: clamp(2.65rem, 7vw, 5rem); border-bottom: 1px solid var(--border-mid); }
+.cansat .chapter > h2 {
+  margin: 0 0 clamp(1.15rem, 3vw, 2rem);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -.067em;
+}
+
+.chapter > p { max-width: 74ch; }
+.chapter > p + .photo-plate { margin-top: 1.65rem; }
+.mission-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.65rem;
+  border-block: 1px solid var(--border-mid);
+}
+
+.mission-facts div { padding: .95rem .45rem .95rem 0; }
+.mission-facts div + div { padding-left: clamp(.5rem, 2.8vw, 1.8rem); border-left: 1px solid var(--border-mid); }
+.mission-facts dd { color: var(--campaign-accent); font-size: clamp(1rem, 3.4vw, 2.1rem); font-weight: 600; }
+
+.story-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4.25vw, 3.5rem);
+  padding-block: clamp(1.35rem, 4.5vw, 2.9rem);
+  border-top: 1px solid var(--border-mid);
+}
+
+.story-pair:last-child { padding-bottom: 0; }
+.story-pair.reverse figure { order: -1; }
+.cansat .story-pair h3 { margin: 0 0 .82rem; font-size: clamp(1.4rem, 2.8vw, 2.3rem); line-height: 1.07; letter-spacing: -.045em; }
+.story-pair p { color: var(--text-muted); }
+.cansat .story-pair img { max-height: 25rem; object-fit: contain; }
+
+.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
+.cansat .photo-grid img { aspect-ratio: 4 / 3; object-fit: cover; }
+.cansat .references { border-bottom: 0; }
+
+@media (max-width: 680px) {
+  .cover-intro, .story-pair { grid-template-columns: minmax(0, 1fr); }
+  .story-pair.reverse figure { order: 0; }
+  .cover-plates { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: .36rem; }
+  .cansat .cover-plates img { height: clamp(9rem, 41vw, 17rem); }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+}

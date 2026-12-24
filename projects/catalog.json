@@ -45,6 +45,22 @@
     }
   },
   {
+    "slug": "cansat2026",
+    "title": {
+      "en": "CanSat World Contest 2026",
+      "es": "Mundial CanSat 2026"
+    },
+    "summary": {
+      "en": "PANELA 1, SpaceTech’s student-built CanSat, from the first fiberglass layup to the world contest at UNAM.",
+      "es": "PANELA 1, el satélite enlatado de SpaceTech, desde el primer laminado de fibra de vidrio hasta el mundial en la UNAM."
+    },
+    "year": "2026",
+    "website": {
+      "en": "https://luisarodrigueza.com/cansat2026/",
+      "es": "https://luisarodrigueza.com/cansat2026/es/"
+    }
+  },
+  {
     "slug": "exo-sim",
     "title": "exo-sim",
     "summary": {
