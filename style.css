@@ -281,11 +281,16 @@ img { display: block; max-width: 100%; }
 
 /* ─── Home Layout (dual column) ─────────────────────────────────
    Left: personal — photo, name, bio. Right: directory — CV,
-   Projects, Playground, Links, read as a control panel. ─────── */
+   Explore and Links. ──────────────────────────────────────── */
+.home-content {
+  width: 100%;
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+
 .home-grid {
   display: grid;
-  grid-template-columns: 2fr 1.8fr;
-  gap: var(--s-64);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
   align-items: start;
 }
 
@@ -299,7 +304,7 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--border);
-  padding-left: var(--s-40);
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
   min-width: 0;
 }
 
@@ -533,27 +538,36 @@ img { display: block; max-width: 100%; }
 }
 .cv-open:hover .cv-open-arrow { transform: translate(2px, -2px); }
 
-/* ─── Section Links (Projects / Playground on homepage) ─────── */
+/* ─── Homepage Explore ──────────────────────────────────────── */
 .section-links {
   display: flex;
   flex-direction: column;
 }
 
 .section-link {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: var(--s-16);
   padding: var(--s-12) 0;
   border-top: 1px solid var(--border);
   color: var(--text);
-  transition: color var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
 }
 .section-link:last-child { border-bottom: 1px solid var(--border); }
-.section-link:hover { color: var(--link-hover); }
+.section-link:hover {
+  color: var(--link-hover);
+  background: var(--bg-raised);
+}
+
+.section-link-copy {
+  display: grid;
+  gap: var(--s-4);
+}
 
 .section-link-title {
-  font-size: var(--t-14);
+  font-size: var(--t-15);
+  font-weight: 500;
 }
 
 .section-link-desc {
@@ -561,11 +575,20 @@ img { display: block; max-width: 100%; }
   font-size: var(--t-12);
   color: var(--text-muted);
   letter-spacing: 0.02em;
-  transition: color var(--dur) var(--ease);
 }
-.section-link:hover .section-link-desc { color: var(--text-muted); }
 
-.section-link:hover,
+.section-link-thumb {
+  display: block;
+  width: clamp(90px, 15vw, 116px);
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--bg-raised);
+}
+
+.section-link-thumb[hidden] { display: none; }
+
 .link-item:hover,
 .cv-card:hover {
     transform: translateY(-2px);
@@ -573,7 +596,6 @@ img { display: block; max-width: 100%; }
     border-color: var(--text-muted);
 }
 
-.section-link,
 .link-item,
 .cv-card {
     transition:
@@ -833,6 +855,20 @@ img { display: block; max-width: 100%; }
 }
 
 /* ─── Responsive ──────────────────────────────────────────────── */
+@media (min-width: 821px) and (max-height: 850px) {
+  .home-content .rule { margin-block: var(--s-20); }
+  .home-content .section-label { margin-bottom: var(--s-8); }
+  .home-panel .panel-block + .panel-block {
+    margin-top: var(--s-12);
+    padding-top: var(--s-12);
+  }
+  .home-panel .cv-cards { gap: var(--s-8); }
+  .home-panel .cv-card { padding-block: var(--s-8); }
+  .home-panel .section-link { padding-block: var(--s-8); }
+  .home-panel .link-list { row-gap: var(--s-4); }
+  .home-content + .site-footer .footer-inner { padding-block: var(--s-12); }
+}
+
 @media (max-width: 820px) {
   .home-grid {
     grid-template-columns: 1fr;

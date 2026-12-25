@@ -36,7 +36,7 @@
   </header>
 
   <!-- ─── Main ─── -->
-  <main class="page-content">
+  <main class="page-content home-content">
     <div class="home-grid">
 
       <!-- Primary column — personal -->
@@ -118,12 +118,18 @@
           <span class="section-label" id="explore-label">Explore</span>
           <div class="section-links">
             <a class="section-link" href="projects/" data-projects-link>
-              <span class="section-link-title" id="explore-projects">Projects</span>
-              <span class="section-link-desc" id="explore-projects-desc">Things I build</span>
+              <span class="section-link-copy">
+                <span class="section-link-title" id="explore-projects">Projects</span>
+                <span class="section-link-desc" id="explore-projects-desc">Things I build</span>
+              </span>
+              <img class="section-link-thumb" width="320" height="168" alt="" decoding="async" hidden />
             </a>
             <a class="section-link" href="bookshelf/">
-              <span class="section-link-title" id="explore-bookshelf">Bookshelf</span>
-              <span class="section-link-desc" id="explore-bookshelf-desc">Things I enjoy</span>
+              <span class="section-link-copy">
+                <span class="section-link-title" id="explore-bookshelf">Bookshelf</span>
+                <span class="section-link-desc" id="explore-bookshelf-desc">Things I enjoy</span>
+              </span>
+              <img class="section-link-thumb" width="320" height="168" alt="" decoding="async" hidden />
             </a>
           </div>
         </section>
@@ -294,6 +300,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const languageButtons = languageMenu.querySelectorAll('button[data-site-language]');
   const languageLabels = { en: 'Language', es: 'Idioma', fr: 'Langue' };
 
+  const sharePreviews = new Map();
+
+  async function updateExplorePreviews() {
+    for (const link of document.querySelectorAll('.section-links .section-link')) {
+      const image = link.querySelector('.section-link-thumb');
+      const pageUrl = link.href;
+      if (image.dataset.page === pageUrl) continue;
+      image.dataset.page = pageUrl;
+      image.hidden = true;
+      image.removeAttribute('src');
+
+      if (!sharePreviews.has(pageUrl)) {
+        const preview = fetch(pageUrl)
+          .then(response => {
+            if (!response.ok) throw new Error('Could not load the linked page');
+            return response.text();
+          })
+          .then(html => {
+            const page = new DOMParser().parseFromString(html, 'text/html');
+            const url = page.querySelector('meta[property="og:image"]')?.content;
+            return url ? new URL(url, pageUrl).href : null;
+          })
+          .catch(() => null);
+        sharePreviews.set(pageUrl, preview);
+      }
+
+      sharePreviews.get(pageUrl).then(url => {
+        if (!url || image.dataset.page !== pageUrl) return;
+        image.onload = () => { image.hidden = false; };
+        image.onerror = () => { image.hidden = true; };
+        image.src = url;
+      });
+    }
+  }
+
   function setLang(lang) {
     const t = T[lang];
     document.documentElement.lang = lang;
@@ -313,6 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-projects-link]').forEach(link => {
       link.href = lang === 'es' ? 'projects/es/' : 'projects/';
     });
+    updateExplorePreviews();
     document.getElementById('explore-projects-desc').textContent = t.exploreProjectsDesc;
     document.getElementById('mode-toggle').setAttribute('aria-label', t.themeLabel);
     document.getElementById('explore-bookshelf').textContent   = t.exploreBookshelf;
