@@ -1,0 +1,17 @@
+{
+  "bookshelf/L1cert": {
+    "title": "LU1S · Tripoli L1 Certification",
+    "url": "https://luisarodrigueza.com/l1/",
+    "lang": "en"
+  },
+  "projects/L1cert": {
+    "title": "L1 Certification",
+    "url": "https://luisarodrigueza.com/l1/",
+    "lang": "en"
+  },
+  "projects/es/L1cert": {
+    "title": "Certificación L1",
+    "url": "https://luisarodrigueza.com/l1/?lang=es",
+    "lang": "es"
+  }
+}

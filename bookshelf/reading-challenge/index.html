@@ -6,10 +6,11 @@
   <meta name="description" content="Reading Challenge" />
 
   <title>Reading Challenge</title>
+  <!-- reading challenge preview -->
 
-  <link rel="icon" href="../../assets/profile.jpg" type="image/x-icon">
-  <link rel="stylesheet" href="../../style.css">
-  <script src="../../language.js" defer></script>
+  <link rel="icon" href="/assets/profile.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/language.js" defer></script>
 </head>
 
 <body>
@@ -19,11 +20,11 @@
   <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="../../" class="header-name">main</a>
+      <a href="/" class="header-name">main</a>
 
       <nav class="header-nav">
-        <a href="../../projects/" class="nav-link">projects</a>
-        <a href="../" class="nav-link active">bookshelf</a>
+        <a href="/projects/" class="nav-link">projects</a>
+        <a href="/bookshelf/" class="nav-link active">bookshelf</a>
       </nav>
 
       <div class="header-controls">
@@ -37,10 +38,10 @@
   <!-- Main -->
   <main class="page-content">
 
-    <a href="../" class="page-back">← Bookshelf</a>
+    <a href="/bookshelf/" class="page-back">← Bookshelf</a>
 
     <div class="article-header">
-      <h1 class="page-title">Reading Challenge 2026</h1>
+      <h1 class="page-title">Reading Challenge</h1>
 
       <p>
         Reading data generated from my Obsidian vault.
@@ -85,8 +86,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const currentYear = new Date().getFullYear();
   const params = new URLSearchParams(window.location.search);
-  const requestedYear = Number(params.get("year")) || currentYear;
-  const year = Math.max(2022, Math.min(currentYear, requestedYear));
+  const requestedYear = Number(params.get("year"));
+  const { year: pageYear, latestYear, years } = document.body.dataset;
+  if (years && years.split(",").includes(String(requestedYear))) {
+    window.location.replace(`/bookshelf/reading-challenge/${requestedYear}/`);
+    return;
+  }
+  const year = Number(pageYear) || Number(latestYear)
+    || (Number.isInteger(requestedYear) && requestedYear >= 2022
+      ? Math.min(currentYear, requestedYear)
+      : currentYear);
   const target = document.getElementById("reading-challenge");
   document.title = `Reading Challenge ${year}`;
   document.querySelector(".page-title").textContent = `Reading Challenge ${year}`;
@@ -94,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function renderYear(year) {
     target.textContent = "Loading…";
     try {
-      const response = await fetch(`data/${year}.json`);
+      const response = await fetch(`/bookshelf/reading-challenge/data/${year}.json`);
       if (!response.ok) throw new Error("No data for this year");
       const data = await response.json();
       const totalDays = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;

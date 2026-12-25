@@ -18,11 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install LaTeX and Poppler
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            latexmk texlive-latex-extra texlive-fonts-recommended poppler-utils
+            latexmk texlive-latex-extra texlive-fonts-recommended poppler-utils \
+            python3-pil fonts-dejavu
 
       - name: Stage the static site
         if: github.ref == 'refs/heads/main'
@@ -33,6 +34,12 @@ jobs:
 
       - name: Build and check all CV versions
         run: python3 cv/batch.py --output-dir "$RUNNER_TEMP/site/cv/output"
+
+      - name: Build project pages and reading previews
+        if: github.ref == 'refs/heads/main'
+        run: |
+          /usr/bin/python3 projects/build.py --site-dir "$RUNNER_TEMP/site"
+          /usr/bin/python3 bookshelf/reading-challenge/build_previews.py --site-dir "$RUNNER_TEMP/site"
 
       - name: Upload the site
         if: github.ref == 'refs/heads/main'

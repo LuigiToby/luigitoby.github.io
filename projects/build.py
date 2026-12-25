@@ -11,9 +11,11 @@ PROJECTS = Path(__file__).resolve().parent
 SITE = "https://luisarodrigueza.com"
 UI = {
     "en": {
+        "preview_alt": "Both SpaceTech teams with Castor and Pollux at CCCD 2026.",
         "main": "main", "projects": "Projects", "subtitle": "Things I build.", "bookshelf": "bookshelf", "theme": "Light theme", "language": "Language",
     },
     "es": {
+        "preview_alt": "Los equipos de SpaceTech con Castor y Pollux en CCCD 2026.",
         "main": "inicio", "projects": "Proyectos", "subtitle": "Cosas que construyo.", "bookshelf": "biblioteca", "theme": "Tema claro", "language": "Idioma",
     },
 }
@@ -54,6 +56,13 @@ def page(title, description, lang, base, path, content):
   <meta name="description" content="{escape(description)}" />
   <title>{escape(title)}</title>
   <link rel="canonical" href="{SITE}{path}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{escape(title)}" />
+  <meta property="og:description" content="{escape(description)}" />
+  <meta property="og:url" content="{SITE}{path}" />
+  <meta property="og:image" content="{SITE}/cccd2026/assets/share-preview.jpg" />
+  <meta property="og:image:alt" content="{escape(labels['preview_alt'])}" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="alternate" hreflang="en" href="{SITE}{project_path()}" />
   <link rel="alternate" hreflang="es" href="{SITE}{project_path(lang='es')}" />
   <link rel="icon" href="{base}assets/profile.jpg" type="image/jpeg" />
@@ -141,6 +150,7 @@ def render_redirect(title, website, lang):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check that the HTML matches the catalog")
+    parser.add_argument("--site-dir", type=Path, help="Write the pages and legacy redirects to a staged site")
     args = parser.parse_args()
     catalog = json.loads((PROJECTS / "catalog.json").read_text(encoding="utf-8"))
     slugs = [project["slug"] for project in catalog]
@@ -154,6 +164,8 @@ def main():
         translated = localized(catalog, lang)
         locale = Path("es") if lang == "es" else Path()
         outputs[PROJECTS / locale / "index.html"] = render_index(translated, lang)
+        if not args.site_dir:
+            continue
         for project in translated:
             slug = project["slug"]
             website = project.get("website")
@@ -164,21 +176,20 @@ def main():
             if website and lang == "es":
                 legacy = PROJECTS / slug / "es" / "index.html"
                 outputs[legacy] = render_redirect(project["title"], website, lang)
-        l1_target = SITE + "/l1/" + ("?lang=es" if lang == "es" else "")
-        outputs[PROJECTS / locale / "L1cert" / "index.html"] = render_redirect(
-            "L1 Certification" if lang == "en" else "Certificación L1", l1_target, lang
-        )
-
-    outputs[PROJECTS.parent / "bookshelf" / "L1cert" / "index.html"] = render_redirect(
-        "LU1S · Tripoli L1 Certification", SITE + "/l1/", "en"
-    )
+    if args.site_dir:
+        redirects = json.loads((PROJECTS.parent / "redirects.json").read_text(encoding="utf-8"))
+        for route, entry in redirects.items():
+            path = PROJECTS.parent / route / "index.html"
+            outputs[path] = render_redirect(entry["title"], entry["url"], entry["lang"])
 
     for path, content in outputs.items():
+        if args.site_dir:
+            path = args.site_dir / path.relative_to(PROJECTS.parent)
         current = path.read_text(encoding="utf-8") if path.is_file() else None
         if current == content:
             continue
         if args.check:
-            parser.exit(1, f"{path.relative_to(PROJECTS.parent)} is out of date. Run python projects/build.py.\n")
+            parser.exit(1, f"{path} is out of date. Run python projects/build.py.\n")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
 
