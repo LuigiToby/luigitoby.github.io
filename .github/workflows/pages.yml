@@ -38,6 +38,8 @@ jobs:
       - name: Build project pages and reading previews
         if: github.ref == 'refs/heads/main'
         run: |
+          # Keep the public CanSat URLs and assets at /cansat2026/.
+          mv "$RUNNER_TEMP/site/projects/cansat2026" "$RUNNER_TEMP/site/cansat2026"
           /usr/bin/python3 projects/build.py --site-dir "$RUNNER_TEMP/site"
           /usr/bin/python3 bookshelf/reading-challenge/build_previews.py --site-dir "$RUNNER_TEMP/site"
 

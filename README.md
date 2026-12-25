@@ -10,7 +10,7 @@ Personal website for projects, reading, and CVs. GitHub Actions publishes `main`
 
 Previous versions and exports live in `legacy/`, outside the published site.
 
-The portfolio links to each project's published URL. Most projects publish from their own repos. CanSat 2026 has a separate source repo and its live files are published from `cansat2026/` in this repo. L1 is listed under Bookshelf. Deployment generates the old project redirects from the catalog and the L1 redirects from `redirects.json`.
+The portfolio links to each project's published URL. Most projects publish from their own repos. The CanSat 2026 site files are in `projects/cansat2026/`. The Pages workflow publishes them at `/cansat2026/` to preserve existing links. L1 is listed under Bookshelf. Deployment generates the old project redirects from the catalog and the L1 redirects from `redirects.json`.
 
 ## Copyright
 

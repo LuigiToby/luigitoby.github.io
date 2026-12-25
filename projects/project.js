@@ -13,7 +13,7 @@
        Auto-links "[N]"   → anchor at reference N
 
    To add a new project:
-     1. Copy projects/cccd2026/ to projects/my-project/
+     1. Create a folder for the project and add this script to its page.
      2. Edit metadata.json with project data
      3. Write the article body in index.html
      4. Drop assets into assets/ (flat — no subfolders)
