@@ -66,7 +66,7 @@ def page(title, description, lang, base, path, content):
   <link rel="alternate" hreflang="en" href="{SITE}{project_path()}" />
   <link rel="alternate" hreflang="es" href="{SITE}{project_path(lang='es')}" />
   <link rel="icon" href="{base}assets/profile.jpg" type="image/jpeg" />
-  <link rel="stylesheet" href="{base}style.css?v=list-previews" />
+  <link rel="stylesheet" href="{base}style.css?v=list-previews-2" />
   <link rel="stylesheet" href="{base}projects/portfolio.css" />
   <script src="{base}theme.js" defer></script>
   <script src="{base}language.js" defer></script>

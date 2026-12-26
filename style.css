@@ -738,7 +738,7 @@ img { display: block; max-width: 100%; }
 
 .item-preview {
   grid-area: 1 / 2 / span 2;
-  width: clamp(92px, 20vw, 152px);
+  width: clamp(100px, 23vw, 176px);
   height: auto;
   aspect-ratio: 1200 / 630;
   object-fit: cover;
