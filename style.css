@@ -282,6 +282,10 @@ img { display: block; max-width: 100%; }
 /* ─── Home Layout (dual column) ─────────────────────────────────
    Left: personal — photo, name, bio. Right: directory — CV,
    Explore and Links. ──────────────────────────────────────── */
+.home-page {
+  --page-max: 1320px;
+}
+
 .home-content {
   width: 100%;
   padding-block: clamp(1rem, 3vh, 2rem);
@@ -289,7 +293,7 @@ img { display: block; max-width: 100%; }
 
 .home-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
   align-items: start;
 }
@@ -579,7 +583,7 @@ img { display: block; max-width: 100%; }
 
 .section-link-thumb {
   display: block;
-  width: clamp(90px, 15vw, 116px);
+  width: clamp(100px, 14vw, 144px);
   height: auto;
   aspect-ratio: 1200 / 630;
   object-fit: cover;
@@ -865,6 +869,7 @@ img { display: block; max-width: 100%; }
   .home-panel .cv-cards { gap: var(--s-8); }
   .home-panel .cv-card { padding-block: var(--s-8); }
   .home-panel .section-link { padding-block: var(--s-8); }
+  .home-panel .section-link-thumb { width: clamp(112px, 18vh, 144px); }
   .home-panel .link-list { row-gap: var(--s-4); }
   .home-content + .site-footer .footer-inner { padding-block: var(--s-12); }
 }
@@ -873,7 +878,6 @@ img { display: block; max-width: 100%; }
   .home-content { padding-block: var(--s-12); }
   .home-primary .rule { margin-block: var(--s-12); }
   .home-primary .bio-content { line-height: 1.6; }
-  .home-panel .section-link-thumb { width: 100px; }
   .home-content + .site-footer .footer-inner { padding-block: var(--s-8); }
 }
 
