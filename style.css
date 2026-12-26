@@ -767,6 +767,9 @@ img { display: block; max-width: 100%; }
 }
 .item-entry:hover .item-desc { color: var(--text-muted); }
 
+.item-list-with-previews .item-title { font-size: 1rem; }
+.item-list-with-previews .item-desc { font-size: var(--t-14); }
+
 .item-meta {
   font-family: var(--mono);
   font-size: var(--t-11);
