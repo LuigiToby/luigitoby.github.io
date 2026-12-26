@@ -10,6 +10,7 @@
   <script src="typewriter.js" defer></script>
   <script src="theme.js" defer></script>
   <script src="language.js" defer></script>
+  <script src="share-previews.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
 </head>
 <body class="home-page">
@@ -300,38 +301,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const languageButtons = languageMenu.querySelectorAll('button[data-site-language]');
   const languageLabels = { en: 'Language', es: 'Idioma', fr: 'Langue' };
 
-  const sharePreviews = new Map();
-
-  async function updateExplorePreviews() {
+  function updateExplorePreviews() {
     for (const link of document.querySelectorAll('.section-links .section-link')) {
-      const image = link.querySelector('.section-link-thumb');
-      const pageUrl = link.href;
-      if (image.dataset.page === pageUrl) continue;
-      image.dataset.page = pageUrl;
-      image.hidden = true;
-      image.removeAttribute('src');
-
-      if (!sharePreviews.has(pageUrl)) {
-        const preview = fetch(pageUrl)
-          .then(response => {
-            if (!response.ok) throw new Error('Could not load the linked page');
-            return response.text();
-          })
-          .then(html => {
-            const page = new DOMParser().parseFromString(html, 'text/html');
-            const url = page.querySelector('meta[property="og:image"]')?.content;
-            return url ? new URL(url, pageUrl).href : null;
-          })
-          .catch(() => null);
-        sharePreviews.set(pageUrl, preview);
-      }
-
-      sharePreviews.get(pageUrl).then(url => {
-        if (!url || image.dataset.page !== pageUrl) return;
-        image.onload = () => { image.hidden = false; };
-        image.onerror = () => { image.hidden = true; };
-        image.src = url;
-      });
+      window.siteSharePreviews?.update(link, link.querySelector('.section-link-thumb'));
     }
   }
 
