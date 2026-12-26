@@ -747,6 +747,10 @@ img { display: block; max-width: 100%; }
 
 .item-preview[hidden] { display: none; }
 
+@media (max-width: 375px) {
+  .item-preview { width: clamp(72px, calc(50vw - 88px), 100px); }
+}
+
 .item-title {
   font-size: var(--t-15);
   font-weight: 400;
