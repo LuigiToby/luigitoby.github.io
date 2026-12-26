@@ -570,15 +570,13 @@ img { display: block; max-width: 100%; }
 }
 
 .section-link-title {
-  font-size: var(--t-15);
+  font-size: 1rem;
   font-weight: 500;
 }
 
 .section-link-desc {
-  font-family: var(--mono);
-  font-size: var(--t-12);
+  font-size: var(--t-14);
   color: var(--text-muted);
-  letter-spacing: 0.02em;
 }
 
 .section-link-thumb {
@@ -592,6 +590,10 @@ img { display: block; max-width: 100%; }
 }
 
 .section-link-thumb[hidden] { display: none; }
+
+@media (max-width: 375px) {
+  .section-link-thumb { width: 88px; }
+}
 
 .link-item:hover,
 .cv-card:hover {
